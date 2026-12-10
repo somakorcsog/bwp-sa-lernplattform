@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "lernplattform", "runtimeExecutable": "python", "runtimeArgs": ["-m", "http.server", "5317"], "port": 5317 }
+  ]
+}

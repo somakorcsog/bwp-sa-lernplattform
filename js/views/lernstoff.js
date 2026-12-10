@@ -1,0 +1,71 @@
+// Lernstoff: Themenübersicht und Themenseiten mit gekennzeichneten Quellen
+import { themen, themaById } from "../data/themen.js";
+import { alsGelesen, themaFortschritt } from "../store.js";
+import { icon, quelleBadge, balken, esc, toast } from "../ui.js";
+
+const TYP_ICON = { merksatz: "glueh", sa: "fahne", fehler: "warnung", korrektur: "info", hinweis: "info", beispiel: "rechnen" };
+const TYP_TEXT = { sa: "Wichtig für die SA", fehler: "Häufiger Fehler", korrektur: "Korrektur", merksatz: "Merksatz" };
+
+const legende = `<div class="legende"><span>Quellen:</span>${quelleBadge("u")}${quelleBadge("e")}${quelleBadge("b")}</div>`;
+
+function blockHTML(b, i) {
+  let inhalt = b.intro ? `<p class="intro">${b.intro}</p>` : "";
+  if (b.items) {
+    inhalt += `<dl class="begriffe">${b.items.map(([begriff, erklaerung, q]) => `<div class="begriff"><dt>${begriff}</dt><dd>${q === "b" ? '<span class="mini-buch" title="Ergänzung aus dem Buch">Buch</span>' : ""}${erklaerung}</dd></div>`).join("")}</dl>`;
+  }
+  if (b.html) inhalt += b.html.replace(/<table[\s\S]*?<\/table>/g, (t) => `<div class="tabelle-scroll">${t}</div>`); // Tabellen am Handy seitlich scrollbar
+  if (b.hinweis) inhalt += `<p class="klein" style="margin-top:.8rem">${icon("info", 16)} ${b.hinweis}</p>`;
+  const tag = TYP_TEXT[b.typ] ? `<span class="typ-tag">${TYP_TEXT[b.typ]}</span>` : "";
+  return `<article class="karte block typ-${b.typ} quelle-${b.quelle}" id="b${i}">
+<div class="block-kopf"><h3>${TYP_ICON[b.typ] ? icon(TYP_ICON[b.typ], 18) : ""}${b.titel}</h3><div class="zeile">${tag}${quelleBadge(b.quelle)}</div></div>
+${inhalt}</article>`;
+}
+
+function uebersicht(main) {
+  main.innerHTML = `<header class="kopf"><div><span class="ueberzeile">Lernstoff</span><h1>Alle Themen</h1>
+<p>Der komplette Stoff aus dem Unterricht. Jede Stelle ist gekennzeichnet, ob sie aus der Mitschrift, aus dem Buch oder eine zusätzliche einfache Erklärung ist.</p></div></header>
+<div class="karte" style="margin-bottom:1rem">${legende}</div>
+<div class="raster raster-2">${themen.map((t) => {
+    const p = themaFortschritt(t.id);
+    return `<a class="karte themen-karte f-${t.farbe}" href="#/lernen/${t.id}"><div class="zeile"><span class="themen-nr">${t.nr}</span><div><h3>${t.titel}</h3><small>Unterricht: ${t.datum}</small></div></div>
+<p>${t.kurz}</p><div class="zeile zwischen"><small>${t.bloecke.length} Abschnitte</small>${p.gelesen ? `<span class="status-pill fertig">${icon("check", 14)} gelesen</span>` : ""}</div>${balken(p.gesamt)}</a>`;
+  }).join("")}</div>`;
+}
+
+function themaSeite(main, t) {
+  const idx = themen.indexOf(t);
+  const vor = themen[idx - 1], nach = themen[idx + 1];
+  const p = themaFortschritt(t.id);
+  main.innerHTML = `<header class="kopf f-${t.farbe}"><div><a href="#/lernen" class="klein">← Alle Themen</a>
+<div class="zeile" style="margin-top:.5rem"><span class="themen-nr">${t.nr}</span><h1 style="margin:0">${t.titel}</h1></div>
+<p style="margin-top:.5rem">${t.kurz} <small>(Unterricht: ${t.datum})</small></p></div>
+<div class="zeile"><a class="btn sekundaer" href="#/karten/${t.id}">${icon("karten", 18)} Karten</a><a class="btn sekundaer" href="#/quiz/${t.id}">${icon("quiz", 18)} Quiz</a></div></header>
+<div class="lern-layout"><div class="stapel">
+<div class="karte">${legende}</div>
+${t.bloecke.map(blockHTML).join("")}
+<div class="karte zeile zwischen"><div><b>Fertig gelesen?</b><br><small>Danach prüfst du dich am besten mit Karteikarten und Quiz.</small></div>
+<button class="btn ${p.gelesen ? "sekundaer" : ""}" id="gelesen" type="button" ${p.gelesen ? "disabled" : ""}>${icon("check", 18)} ${p.gelesen ? "Als gelesen markiert" : "Als gelesen markieren"}</button></div>
+<nav class="themen-nav" aria-label="Themen blättern">
+${vor ? `<a class="btn geist" href="#/lernen/${vor.id}">${icon("pfeilL", 18)} ${vor.titel}</a>` : "<span></span>"}
+${nach ? `<a class="btn geist" href="#/lernen/${nach.id}">${nach.titel} ${icon("pfeilR", 18)}</a>` : ""}
+</nav></div>
+<aside class="inhaltsverz karte" aria-label="Inhalt"><b class="klein">Auf dieser Seite</b>${t.bloecke.map((b, i) => `<a href="#/lernen/${t.id}" data-ziel="b${i}">${esc(b.titel)}</a>`).join("")}</aside></div>`;
+
+  main.querySelector("#gelesen").onclick = (e) => {
+    alsGelesen(t.id);
+    e.currentTarget.disabled = true;
+    e.currentTarget.classList.add("sekundaer");
+    e.currentTarget.innerHTML = `${icon("check", 18)} Als gelesen markiert`;
+    toast("Super! Jetzt mit Karteikarten festigen.");
+  };
+  // Inhaltsverzeichnis: weich scrollen, ohne die Adresse zu ändern
+  main.querySelectorAll("[data-ziel]").forEach((a) => (a.onclick = (e) => {
+    e.preventDefault();
+    document.getElementById(a.dataset.ziel)?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }));
+}
+
+export function render(main, [id]) {
+  const t = id && themaById[id];
+  if (t) themaSeite(main, t); else uebersicht(main);
+}

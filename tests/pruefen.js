@@ -53,5 +53,23 @@ for (let s = 1; s <= 300; s++) for (const st of ["leicht", "mittel", "schwer"]) 
 // Eingabeformate
 ok(leseZahl("1.234,56") === 1234.56 && leseZahl("1234.56") === 1234.56 && leseZahl("12.000") === 12000 && leseZahl("611,11 €") === 611.11, "leseZahl");
 
+// Bewertung: richtige Antwort = volle Punkte, falsche = 0
+const { bewerten } = await import("../js/fragen-ui.js");
+const richtigeAntwort = (f) => ({
+  mc: { wahl: f.richtig }, tf: { wahl: f.richtig }, multi: { wahl: f.richtig },
+  match: { wahl: f.paare?.map((p) => p[1]) }, gap: { wahl: f.luecken?.map((l) => l[0].toUpperCase()) },
+  short: { wahl: f.antworten?.[0] }, zahl: { wahl: String(f.richtig).replace(".", ",") },
+  order: { wahl: f.elemente?.map((_, i) => i) }, open: { wahl: "x", selbst: 1 }
+}[f.typ]);
+for (const f of fragen) {
+  const e = bewerten(f, richtigeAntwort(f));
+  ok(e.anteil === 1 && e.erreicht === f.punkte, `Bewertung richtig ${f.id}: ${JSON.stringify(e)}`);
+  const leer = bewerten(f, f.typ === "open" ? { wahl: "", selbst: 0 } : { wahl: null });
+  ok(leer.erreicht === 0, `Bewertung leer ${f.id}`);
+}
+// Teilpunkte bei Mehrfachauswahl: eine richtige von zwei, keine falsche → halbe Punkte
+const multi = fragen.find((f) => f.typ === "multi" && f.richtig.length === 2);
+if (multi) ok(bewerten(multi, { wahl: [multi.richtig[0]] }).anteil === 0.5, "multi Teilpunkte");
+
 console.log(fehler ? `${fehler} Fehler gefunden` : "Alles korrekt ✔");
 process.exit(fehler ? 1 : 0);
