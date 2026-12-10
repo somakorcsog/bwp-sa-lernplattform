@@ -92,7 +92,7 @@ export function icon(name, groesse = 20) {
 // Fortschrittsbalken und Ring
 export function balken(anteil, farbe = "") {
   const p = Math.round(Math.max(0, Math.min(1, anteil)) * 100);
-  return `<div class="balken ${farbe}" role="progressbar" aria-valuenow="${p}" aria-valuemin="0" aria-valuemax="100"><span style="width:${p}%"></span></div>`;
+  return `<div class="balken ${farbe}" role="progressbar" aria-label="Fortschritt ${p} %" aria-valuenow="${p}" aria-valuemin="0" aria-valuemax="100"><span style="width:${p}%"></span></div>`;
 }
 export function ring(anteil, mitte, groesse = 120) {
   const r = 52, u = 2 * Math.PI * r, p = Math.max(0, Math.min(1, anteil));
