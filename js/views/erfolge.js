@@ -33,7 +33,7 @@ export function render(main) {
   const kurz = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
 
   main.innerHTML = `<header class="kopf"><div><span class="ueberzeile">Fortschritt</span><h1>Deine Entwicklung</h1>
-<p>Alles bleibt nur in diesem Browser gespeichert.</p></div></header>
+<p>Alles bleibt nur in diesem Browser gespeichert (kein Abgleich zwischen Handy und Laptop).</p></div></header>
 <div class="raster raster-3" style="margin-bottom:1rem">
   <div class="karte"><span class="feld-label">Aktuelle Lernserie</span><div class="serie-gross">${icon("flamme", 36)}${se.aktuell}</div><small>Längste Serie: ${se.laengste} ${se.laengste === 1 ? "Tag" : "Tage"} · ${se.lerntage} Lerntage insgesamt</small></div>
   <div class="karte"><span class="feld-label">Gesamtfortschritt</span><div class="serie-gross" style="font-size:2.4rem">${prozent(st.gesamt)}</div>${balken(st.gesamt)}<small>Lernstoff gelesen, Karten in hohen Fächern, Quizfragen richtig</small></div>

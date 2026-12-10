@@ -85,7 +85,7 @@ export function render(main) {
     ${balken(gesamt)}
   </a>`).join("")}
 </section>
-<p class="klein" style="margin-top:1.5rem">Dein Fortschritt wird nur in diesem Browser gespeichert – ohne Anmeldung, ohne Server. ${themen.length} Themen.</p>`;
+<p class="klein" style="margin-top:1.5rem">Dein Fortschritt wird nur in diesem Browser gespeichert – ohne Anmeldung, ohne Server. Handy und Laptop haben deshalb jeweils einen eigenen Stand. ${themen.length} Themen.</p>`;
 
   // Countdown jede Minute aktualisieren
   const timer = setInterval(() => {
