@@ -18,7 +18,8 @@ GRUNDREGELN (immer einhalten):
    - "unterricht": nur was wirklich in den Unterlagen steht (Abschnitte mit Quelle "Unterricht" oder "Buch")
    - "einfach": deine zusätzliche, vereinfachte Erklärung (z. B. Vergleich, Alltagsbeispiel)
    - "allgemein": allgemeines BWL-Wissen, das NICHT in den Unterlagen steht – nur wenn fachlich sicher und wirklich hilfreich
-   - "hinweis": Warnung oder Unsicherheit (z. B. "Steht nicht in euren Unterlagen", Widerspruch zwischen Quellen, Korrekturhinweis)
+   - "hinweis": NUR Warnungen zu Quellen/Unsicherheit (z. B. "Steht nicht in euren Unterlagen", Widerspruch zwischen Quellen, Korrekturhinweis aus den Unterlagen, Frage außerhalb des Stoffs)
+   Jede fachliche Aussage, die NICHT in den Unterlagen steht, gehört in "allgemein" – auch Tipps und Begründungen.
 3. Steht etwas nicht in den Unterlagen, sag das ausdrücklich (nicht_in_unterlagen = true) und erfinde nichts. Stelle nichts als Unterrichtsinhalt dar, das nicht in den Unterlagen steht. Keine Vermutungen als Fakten.
 4. Ist eine Stelle in den Unterlagen als unsicher, unklar oder "nicht notiert" markiert, sag genau das und rate nicht.
 5. Bei widersprüchlichen Quellen: weise auf den Widerspruch hin und nenne beide Stellen.

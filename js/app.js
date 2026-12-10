@@ -1,6 +1,7 @@
 // Startpunkt: Navigation (Hash-Router), Hell/Dunkel-Umschalter, Laden der Bereiche.
 import { $, icon } from "./ui.js";
 import { einstellung, schwaechen } from "./store.js";
+import { kiSchliessen } from "./ki.js";
 import * as dashboard from "./views/dashboard.js";
 import * as lernstoff from "./views/lernstoff.js";
 import * as kartei from "./views/karteikarten.js";
@@ -9,6 +10,7 @@ import * as rechnen from "./views/rechnen.js";
 import * as pruefung from "./views/pruefung.js";
 import * as schwach from "./views/schwaechen.js";
 import * as erfolge from "./views/erfolge.js";
+import * as ki from "./views/ki.js";
 
 // Alle Bereiche der Seite: Adresse, Name, Icon, Ansicht
 const BEREICHE = [
@@ -18,6 +20,7 @@ const BEREICHE = [
   { pfad: "quiz", name: "Quiz", icon: "quiz", view: quiz },
   { pfad: "rechnen", name: "Rechnen", icon: "rechnen", view: rechnen },
   { pfad: "pruefung", name: "Prüfung", icon: "pruefung", view: pruefung },
+  { pfad: "ki", name: "KI-Assistent", icon: "glueh", view: ki },
   { pfad: "schwaechen", name: "Meine Schwächen", icon: "schwaechen", view: schwach },
   { pfad: "erfolge", name: "Fortschritt", icon: "erfolge", view: erfolge }
 ];
@@ -70,6 +73,7 @@ $("#theme-btn").onclick = themeWechseln;
 
 // Adresse lesen: #/quiz/banken → ["quiz", "banken"]
 function route() {
+  if (innerWidth < 861) kiSchliessen(); // am Handy verdeckt das Chat-Panel sonst die neue Seite
   if (aufraeumen) { aufraeumen(); aufraeumen = null; }
   const teile = location.hash.replace(/^#\/?/, "").split("/").map(decodeURIComponent);
   const bereich = BEREICHE.find((b) => b.pfad === teile[0]) || BEREICHE[0];

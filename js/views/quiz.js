@@ -3,7 +3,8 @@ import { themen, themaById } from "../data/themen.js";
 import { fragen } from "../data/quiz.js";
 import { frageErgebnis, frageGewicht } from "../store.js";
 import { icon, balken, gewichtetZiehen, toast, zahl } from "../ui.js";
-import { frageHTML, frageAktivieren, antwortLesen, istBeantwortet, bewerten, loesungHTML, selbstHTML, TYP_NAMEN, reihenfolgenZuruecksetzen } from "../fragen-ui.js";
+import { kiOeffnen, kiKnopf, htmlAlsText } from "../ki.js";
+import { antwortText, frageHTML, frageAktivieren, antwortLesen, istBeantwortet, bewerten, loesungHTML, selbstHTML, TYP_NAMEN, reihenfolgenZuruecksetzen } from "../fragen-ui.js";
 
 let auswahl = { themen: [], anzahl: 10 };
 
@@ -86,7 +87,12 @@ ${balken(pos / liste.length)}<small>${pos + 1} / ${liste.length}</small></header
     protokoll.push({ f, erg });
     if (f.typ === "open") { pos++; return zeigen(); }
     rm.innerHTML = loesungHTML(f, a, erg);
-    aktionen.innerHTML = `<button class="btn" id="weiter" type="button">${pos + 1 < liste.length ? "Nächste Frage" : "Auswertung"} ${icon("pfeilR", 18)}</button>`;
+    aktionen.innerHTML = (erg.anteil < 0.999 ? kiKnopf("Warum ist das falsch?", 'id="ki-warum"') : "") + `<button class="btn" id="weiter" type="button">${pos + 1 < liste.length ? "Nächste Frage" : "Auswertung"} ${icon("pfeilR", 18)}</button>`;
+    aktionen.querySelector("#ki-warum")?.addEventListener("click", () => kiOeffnen({
+      thema: f.thema, modus: "fehler",
+      kontext: `Quizfrage: ${f.frage}\n${f.optionen ? "Antwortmöglichkeiten: " + f.optionen.join(" | ") + "\n" : ""}Meine Antwort: ${antwortText(f, a)}\n${htmlAlsText(loesungHTML(f, a, erg))}`,
+      frage: "Warum ist meine Antwort falsch? Erklär mir, was richtig ist."
+    }));
     const w = aktionen.querySelector("#weiter");
     w.onclick = () => { pos++; zeigen(); };
     w.focus({ preventScroll: true });

@@ -171,3 +171,18 @@ export function selbstHTML(f, gewaehlt) {
   return `<div class="selbst" data-id="${f.id}"><p class="hilfe">Wie gut war deine Antwort im Vergleich zur Musterlösung?</p>
 <div class="selbst-knoepfe">${opt.map(([v, t]) => `<button type="button" class="btn ${gewaehlt === v ? "aktiv" : "sekundaer"}" data-selbst="${v}">${t}</button>`).join("")}</div></div>`;
 }
+
+// Antwort des Schülers als lesbarer Text (für die KI-Erklärung)
+export function antwortText(f, a = {}) {
+  const w = a.wahl;
+  if (w === null || w === undefined || w === "") return "(keine Antwort)";
+  switch (f.typ) {
+    case "mc": return f.optionen[w];
+    case "multi": return w.map((i) => f.optionen[i]).join(", ");
+    case "tf": return w ? "Richtig" : "Falsch";
+    case "match": return f.paare.map(([l], i) => `${l} → ${w[i] || "?"}`).join("; ");
+    case "gap": return w.join(" | ");
+    case "order": return w.map((i) => f.elemente[i]).join(" → ");
+    default: return String(w);
+  }
+}

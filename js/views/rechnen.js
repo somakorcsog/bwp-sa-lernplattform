@@ -2,6 +2,7 @@
 import { rechenTypen, pruefeFeld } from "../rechnen.js";
 import { rechenErgebnis } from "../store.js";
 import { icon, esc, toast } from "../ui.js";
+import { kiOeffnen, kiKnopf, htmlAlsText } from "../ki.js";
 
 const STUFEN = [["leicht", "Leicht"], ["mittel", "Mittel"], ["schwer", "Schwer"]];
 let stufe = "mittel";
@@ -75,7 +76,13 @@ function aufgabeSeite(main, typ) {
       main.querySelector("#pruefen").remove();
       main.querySelector("#loesung").innerHTML = `<div class="rueckmeldung ${alle ? "gut" : richtig ? "teil" : "schlecht"}">
 <p class="rm-kopf">${icon(alle ? "check" : "info")}<span>${richtig} von ${a.felder.length} Ergebnissen richtig</span></p>
-<span class="rm-label">Lösungsweg</span><div class="rechenweg">${a.loesung}</div></div>`;
+<span class="rm-label">Lösungsweg</span><div class="rechenweg">${a.loesung}</div></div>
+<div class="aktionen">${kiKnopf("Rechenweg von der KI erklären lassen", 'id="ki-rechnen"')}</div>`;
+      main.querySelector("#ki-rechnen").onclick = () => kiOeffnen({
+        thema: typ.thema, modus: "rechnen",
+        kontext: `Aufgabe: ${htmlAlsText(a.angabe)}\nMeine Eingaben: ${a.felder.map((f) => `${f.label} = ${werte[f.key] || "(leer)"}`).join("; ")}\nGeprüfte Lösung der Website: ${htmlAlsText(a.loesung)}`,
+        frage: richtig === a.felder.length ? "Erklär mir kurz, warum der Rechenweg so funktioniert." : "Wo liegt mein Fehler? Gib mir zuerst nur einen Hinweis."
+      });
       main.querySelector("#neu").classList.replace("geist", "btn");
       main.querySelector("#loesung").scrollIntoView({ behavior: "smooth", block: "start" });
     };

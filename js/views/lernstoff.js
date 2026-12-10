@@ -2,6 +2,7 @@
 import { themen, themaById } from "../data/themen.js";
 import { alsGelesen, themaFortschritt } from "../store.js";
 import { icon, quelleBadge, balken, esc, toast } from "../ui.js";
+import { kiOeffnen, kiKnopf } from "../ki.js";
 
 const TYP_ICON = { merksatz: "glueh", sa: "fahne", fehler: "warnung", korrektur: "info", hinweis: "info", beispiel: "rechnen" };
 const TYP_TEXT = { sa: "Wichtig für die SA", fehler: "Häufiger Fehler", korrektur: "Korrektur", merksatz: "Merksatz" };
@@ -17,7 +18,7 @@ function blockHTML(b, i) {
   if (b.hinweis) inhalt += `<p class="klein" style="margin-top:.8rem">${icon("info", 16)} ${b.hinweis}</p>`;
   const tag = TYP_TEXT[b.typ] ? `<span class="typ-tag">${TYP_TEXT[b.typ]}</span>` : "";
   return `<article class="karte block typ-${b.typ} quelle-${b.quelle}" id="b${i}">
-<div class="block-kopf"><h3>${TYP_ICON[b.typ] ? icon(TYP_ICON[b.typ], 18) : ""}${b.titel}</h3><div class="zeile">${tag}${quelleBadge(b.quelle)}</div></div>
+<div class="block-kopf"><h3>${TYP_ICON[b.typ] ? icon(TYP_ICON[b.typ], 18) : ""}${b.titel}</h3><div class="zeile">${tag}${quelleBadge(b.quelle)}<button type="button" class="ki-mini" data-einfacher="${i}" title="Diesen Abschnitt von der KI einfacher erklären lassen">${icon("glueh", 14)} Einfacher erklären</button></div></div>
 ${inhalt}</article>`;
 }
 
@@ -39,7 +40,7 @@ function themaSeite(main, t) {
   main.innerHTML = `<header class="kopf f-${t.farbe}"><div><a href="#/lernen" class="klein">← Alle Themen</a>
 <div class="zeile" style="margin-top:.5rem"><span class="themen-nr">${t.nr}</span><h1 style="margin:0">${t.titel}</h1></div>
 <p style="margin-top:.5rem">${t.kurz} <small>(Unterricht: ${t.datum})</small></p></div>
-<div class="zeile"><a class="btn sekundaer" href="#/karten/${t.id}">${icon("karten", 18)} Karten</a><a class="btn sekundaer" href="#/quiz/${t.id}">${icon("quiz", 18)} Quiz</a></div></header>
+<div class="zeile">${kiKnopf("Frag die KI", 'id="ki-thema"')}<a class="btn sekundaer" href="#/karten/${t.id}">${icon("karten", 18)} Karten</a><a class="btn sekundaer" href="#/quiz/${t.id}">${icon("quiz", 18)} Quiz</a></div></header>
 <div class="lern-layout"><div class="stapel">
 <div class="karte">${legende}</div>
 ${t.bloecke.map(blockHTML).join("")}
@@ -58,6 +59,12 @@ ${nach ? `<a class="btn geist" href="#/lernen/${nach.id}">${nach.titel} ${icon("
     e.currentTarget.innerHTML = `${icon("check", 18)} Als gelesen markiert`;
     toast("Super! Jetzt mit Karteikarten festigen.");
   };
+  // KI-Buttons
+  main.querySelector("#ki-thema").onclick = () => kiOeffnen({ thema: t.id });
+  main.querySelectorAll("[data-einfacher]").forEach((b) => (b.onclick = () => {
+    const blk = t.bloecke[Number(b.dataset.einfacher)];
+    kiOeffnen({ thema: t.id, modus: "einfacher", frage: `Erklär mir den Abschnitt „${blk.titel}“ einfacher.` });
+  }));
   // Inhaltsverzeichnis: weich scrollen, ohne die Adresse zu ändern
   main.querySelectorAll("[data-ziel]").forEach((a) => (a.onclick = (e) => {
     e.preventDefault();

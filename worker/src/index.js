@@ -79,14 +79,21 @@ async function chat(request, env) {
   await env.KV.put("tag:" + heute(), String(st.genutzt + 1), { expirationTtl: 3 * 86400 });
 
   let antwort;
-  try {
-    antwort = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${env.MODELL}:generateContent`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "x-goog-api-key": env.GEMINI_KEY },
-      body: JSON.stringify(anfrage)
-    });
-  } catch {
-    return fehler(request, "netz", "Die KI ist gerade nicht erreichbar. Bitte später nochmal versuchen.", 502);
+  // Bei kurzzeitigen Serverfehlern von Google einmal neu versuchen
+  for (let versuch = 1; versuch <= 2; versuch++) {
+    try {
+      antwort = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${env.MODELL}:generateContent`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "x-goog-api-key": env.GEMINI_KEY },
+        body: JSON.stringify(anfrage)
+      });
+    } catch {
+      if (versuch === 2) return fehler(request, "netz", "Die KI ist gerade nicht erreichbar. Bitte später nochmal versuchen.", 502);
+      continue;
+    }
+    if (antwort.status < 500 || versuch === 2) break;
+    console.log("Gemini-Serverfehler, neuer Versuch", antwort.status);
+    await new Promise((r) => setTimeout(r, 800));
   }
   if (antwort.status === 429) return fehler(request, "google_limit", "Das Gratis-Limit von Google ist gerade erreicht. Bitte später nochmal versuchen.", 429);
   if (!antwort.ok) {
@@ -116,6 +123,15 @@ export default {
     const url = new URL(request.url);
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: cors(request) });
     if (url.pathname === "/status" && request.method === "GET") return json(request, await status(env));
+    // Zugangscode prüfen, ohne die KI zu fragen (verbraucht kein Kontingent)
+    if (url.pathname === "/pruefen" && request.method === "POST") {
+      const body = await request.json().catch(() => ({}));
+      const ok = !!env.ZUGANGSCODE && gleich(String(body.code || "").trim().toUpperCase(), env.ZUGANGSCODE);
+      if (ok) return json(request, { ok: true, ...(await status(env)) });
+      // gegen Durchprobieren: gleiches Minutenlimit wie beim Chat
+      await env.LIMIT_BROWSER.limit({ key: "code:" + (request.headers.get("CF-Connecting-IP") || "") });
+      return fehler(request, "code", "Der Zugangscode stimmt nicht.", 401);
+    }
     if (url.pathname === "/chat" && request.method === "POST") {
       try { return await chat(request, env); } catch (e) {
         console.log("Interner Fehler", e?.name); // keine Details, keine Inhalte

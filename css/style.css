@@ -452,3 +452,59 @@ select:focus, .eingabe:focus, .luecke:focus { border-color: var(--primaer); outl
 .bewertung .btn.gut { color: var(--gut); border-color: color-mix(in srgb, var(--gut) 45%, transparent); background: var(--gut-weich); }
 .bewertung .btn:hover { filter: brightness(.97); }
 @media (hover: none) { #tasten-hinweis { display: none; } }
+
+/* ==========================================================
+   KI-Lernassistent (Panel rechts, am Handy von unten)
+   ========================================================== */
+.quelle.ki-allg { color: var(--t-violett); background: color-mix(in srgb, var(--t-violett) 12%, transparent); }
+.quelle.ki-hinweis { color: var(--teil); background: var(--teil-weich); }
+.ki-mini { display: inline-flex; align-items: center; gap: .3rem; font: inherit; font-size: .74rem; font-weight: 700; padding: .2rem .55rem; min-height: 28px; border-radius: 99px; border: 1px dashed var(--rand-stark); background: transparent; color: var(--text-2); cursor: pointer; }
+.ki-mini:hover { border-color: var(--primaer); color: var(--primaer); }
+#ki-panel {
+  position: fixed; z-index: 70; top: 0; right: 0; bottom: 0; width: min(440px, 100vw);
+  display: flex; flex-direction: column; background: var(--flaeche); border-left: 1px solid var(--rand); box-shadow: var(--schatten-hoch);
+  animation: ki-rein .22s ease-out;
+}
+#ki-panel[hidden] { display: none; }
+@keyframes ki-rein { from { transform: translateX(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (min-width: 1200px) { body.ki-offen .layout { padding-right: 440px; } }
+@media (max-width: 860px) {
+  #ki-panel { top: auto; width: 100%; height: min(88vh, 88dvh); border-left: 0; border-radius: 20px 20px 0 0; animation-name: hoch; }
+}
+.ki-kopf { display: flex; align-items: center; justify-content: space-between; gap: .6rem; padding: .8rem 1rem; border-bottom: 1px solid var(--rand); }
+.ki-kopf b { display: flex; align-items: center; gap: .4rem; }
+.ki-kopf small { display: block; color: var(--text-3); font-size: .78rem; }
+.ki-nachrichten { flex: 1; overflow-y: auto; padding: 1rem; display: flex; flex-direction: column; gap: .8rem; overscroll-behavior: contain; }
+.ki-msg { max-width: 100%; border-radius: 14px; padding: .7rem .9rem; font-size: .95rem; line-height: 1.55; }
+.ki-msg p { margin: .2rem 0; }
+.ki-msg ul { margin: .3rem 0; padding-left: 1.2rem; }
+.ki-msg.du { align-self: flex-end; max-width: 85%; background: var(--primaer); color: var(--auf-primaer); border-bottom-right-radius: 4px; }
+.ki-msg.ki { align-self: stretch; background: var(--flaeche-2); border: 1px solid var(--rand); border-bottom-left-radius: 4px; }
+.ki-msg.fehler { display: flex; gap: .5rem; align-items: flex-start; background: var(--schlecht-weich); border-color: color-mix(in srgb, var(--schlecht) 35%, transparent); color: var(--text); }
+.ki-msg.fehler .ic { color: var(--schlecht); margin-top: .15rem; }
+.ki-teil + .ki-teil { margin-top: .7rem; padding-top: .7rem; border-top: 1px dashed var(--rand-stark); }
+.ki-teil .quelle { margin-bottom: .25rem; }
+.ki-quellen { margin-top: .8rem; display: flex; flex-wrap: wrap; gap: .35rem; align-items: center; }
+.ki-quellen .rm-label { width: 100%; margin: 0; }
+.ki-quellen a { font-size: .8rem; font-weight: 600; padding: .15rem .55rem; border-radius: 8px; background: var(--q-u-bg); color: var(--q-u); text-decoration: none; }
+.ki-quellen a:hover { text-decoration: underline; }
+.ki-folge { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .7rem; }
+.ki-folge .chip { min-height: 36px; font-size: .84rem; text-align: left; }
+.ki-leer { text-align: center; color: var(--text-2); margin: auto 0; }
+.ki-leer .ic { color: var(--primaer); }
+.ki-leer .ki-folge { justify-content: center; }
+.ki-msg.laden { display: flex; gap: .35rem; align-self: flex-start; padding: .9rem 1rem; }
+.ki-msg.laden span { width: 8px; height: 8px; border-radius: 50%; background: var(--text-3); animation: ki-punkt 1s infinite ease-in-out; }
+.ki-msg.laden span:nth-child(2) { animation-delay: .15s; } .ki-msg.laden span:nth-child(3) { animation-delay: .3s; }
+@keyframes ki-punkt { 0%, 80%, 100% { opacity: .3; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-4px); } }
+.ki-eingabe { display: flex; gap: .5rem; align-items: flex-end; padding: .7rem 1rem 0; border-top: 1px solid var(--rand); }
+.ki-eingabe textarea { flex: 1; font: inherit; font-size: 16px; resize: none; min-height: 44px; max-height: 140px; padding: .6rem .8rem; border-radius: 12px; border: 1px solid var(--rand-stark); background: var(--flaeche); color: var(--text); line-height: 1.4; }
+.ki-eingabe textarea:focus { border-color: var(--primaer); outline: 3px solid var(--primaer-weich); }
+.ki-eingabe .btn { width: 44px; padding: 0; flex-shrink: 0; }
+.ki-fuss { font-size: .72rem; color: var(--text-3); text-align: center; margin: .4rem 1rem calc(.6rem + env(safe-area-inset-bottom)); }
+.ki-code { padding: 1.2rem 1rem; overflow-y: auto; }
+.ki-fehlertext { color: var(--schlecht); font-weight: 600; margin: 0; }
+.ki-datenschutz { font-size: .85rem; color: var(--text-2); }
+.ki-datenschutz summary { cursor: pointer; font-weight: 650; display: flex; gap: .4rem; align-items: center; min-height: 36px; }
+.ki-datenschutz ul { margin-top: .4rem; }
+.ki-knopf .ic { color: var(--primaer); }
