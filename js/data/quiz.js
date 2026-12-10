@@ -292,7 +292,24 @@ export const fragen = [
     kriterien: ["4 Definitionen richtig", "4 passende eigene Beispiele"] },
   { id: "q-i18", thema: "investition", typ: "mc", punkte: 1,
     frage: "Welche Methode berücksichtigt qualitative UND quantitative Faktoren?",
-    optionen: ["Scoring-Methode", "Kostenvergleichsmethode", "Amortisationsrechnung", "Gewinnvergleichsmethode"], richtig: 0 }
+    optionen: ["Scoring-Methode", "Kostenvergleichsmethode", "Amortisationsrechnung", "Gewinnvergleichsmethode"], richtig: 0 },
+  // ---------- Fallbeispiele (Anwendung des Unterrichtsstoffs, für die Probe-SA) ----------
+  { id: "q-fb1", thema: "versicherung", typ: "open", punkte: 4,
+    frage: "Fallbeispiel: Lena (19) zieht in ihre erste eigene Wohnung. Ihre Einrichtung ist 30.000 € wert, sie versichert sie aber nur auf 15.000 €. a) Welche Versicherung empfahl der Versicherungsexperte der Wiener Städtischen jungen Leuten? b) Wie nennt man Lenas Situation und was bedeutet sie bei einem Schaden? c) Nach einem Jahr zahlt Lena die Prämie einfach nicht mehr. Ist der Vertrag damit gekündigt? Begründe.",
+    musterloesung: "a) Eine Haushaltsversicherung – mit Haftpflicht ist sie günstig. b) Unterversicherung: Die Versicherungssumme (15.000 €) ist kleiner als der Wert (30.000 €). Von jedem Schaden wird nur der Anteil ersetzt, hier die Hälfte (Schaden × Versicherungssumme ÷ Versicherungswert). c) Nein. Nicht zahlen ist keine Kündigung. Gekündigt wird schriftlich, 1 Monat vor Ablauf des Versicherungsjahres. Ohne bezahlte Prämie hat sie aber keinen Versicherungsschutz.",
+    kriterien: ["a) Haushaltsversicherung (mit Haftpflicht)", "b) Unterversicherung + nur anteiliger Ersatz (Hälfte)", "c) nicht gekündigt: schriftlich, 1 Monat vor Ablauf", "c) ohne Prämie kein Schutz"] },
+  { id: "q-fb2", thema: "firmen", typ: "open", punkte: 4,
+    frage: "Fallbeispiel: Die Tischlerei Holzer hat vier Probleme. Nenne jeweils das passende Bankprodukt und begründe kurz. a) Nächsten Monat fehlt Geld für die Gehälter. b) Sie möchte eine neue Maschine kaufen. c) Viele Kunden zahlen ihre Rechnungen erst sehr spät. d) Sie liefert Möbel an einen neuen Kunden im Ausland und hat Angst, dass er nicht zahlt.",
+    musterloesung: "a) Betriebsmittelkredit – Kredit für laufende Kosten wie Gehälter oder Waren. b) Investitionskredit – Kredit z. B. für neue Maschinen. c) Factoring – die Tischlerei verkauft ihre offenen Rechnungen (Forderungen) und bekommt schneller Geld. d) Zahlungsgarantie (Bankgarantie) – die Bank garantiert dem Verkäufer, dass er sein Geld bekommt; dafür erhält sie eine Provision.",
+    kriterien: ["a) Betriebsmittelkredit", "b) Investitionskredit", "c) Factoring", "d) Zahlungsgarantie"] },
+  { id: "q-fb3", thema: "privat", typ: "open", punkte: 4,
+    frage: "Fallbeispiel: Max (18) hat seinen ersten Job. Welches Bankprodukt passt jeweils? Begründe kurz. a) Seine Handyrechnung ist jedes Monat anders hoch und soll automatisch bezahlt werden. b) Jedes Monat sollen automatisch 50 € auf sein Sparkonto gehen. c) Er will mehrere Jahre für eine eigene Wohnung sparen und dabei eine staatliche Prämie bekommen. d) Er möchte ein Auto fahren, ohne es zu kaufen.",
+    musterloesung: "a) Einziehungsauftrag – die Firma bucht den (wechselnden) Rechnungsbetrag ab (SEPA-Lastschrift). b) Dauerauftrag – regelmäßig ein fixer, selbst bestimmter Betrag. c) Bausparen – mind. 6 Jahre, Zinsen und staatliche Prämie. d) Leasing – Nutzung gegen monatliche Gebühr, man ist kein Eigentümer (Vollkasko ist Pflicht).",
+    kriterien: ["a) Einziehungsauftrag", "b) Dauerauftrag", "c) Bausparen", "d) Leasing"] },
+  { id: "q-fb4", thema: "versicherung", typ: "open", punkte: 5,
+    frage: "Fallbeispiel: Herr Berger hat sein Handy bei zwei Versicherungen versichert. Sein Fahrrad ist 1.000 € wert, er hat es aber auf 2.000 € versichert. a) Zu welcher Gruppe der Individualversicherungen gehören Handy- und Fahrradversicherung? b) Welche Pflicht hat er wegen der zwei Handyversicherungen und wie viel wird höchstens ersetzt? c) Wie nennt man die Situation beim Fahrrad und was bedeutet sie? d) Das Handy wird gestohlen. Welche zwei Pflichten hat er jetzt?",
+    musterloesung: "a) Sachversicherung. b) Mitteilungspflicht – er muss beide Versicherungen bekanntgeben; ersetzt werden höchstens 100 %. c) Überversicherung – er zahlt eine höhere Prämie, ersetzt wird aber höchstens der tatsächliche Wert (1.000 €). d) Anzeigepflicht (den Schaden sofort und einzeln melden) sowie Auskunfts- und Mitwirkungspflicht im Schadensfall.",
+    kriterien: ["a) Sachversicherung", "b) Mitteilungspflicht, max. 100 %", "c) Überversicherung: höhere Prämie, Ersatz höchstens Wert", "d) Anzeigepflicht", "d) Auskunfts- & Mitwirkungspflicht"] },
 ];
 
 export const frageById = Object.fromEntries(fragen.map((f) => [f.id, f]));
@@ -301,11 +318,13 @@ export const frageById = Object.fromEntries(fragen.map((f) => [f.id, f]));
 // Rechenaufgaben kommen aus rechnen.js (feste Startwerte → für alle gleich).
 export const probeSA = {
   A: {
-    fragen: ["q-b1", "q-b7", "q-p3", "q-p4", "q-f3", "q-f6", "q-k1", "q-k2", "q-m1", "q-m4", "q-r1", "q-r3", "q-v1", "q-v3", "q-v5", "q-v14", "q-i1", "q-i12", "q-i17"],
-    rechnen: [{ typ: "investition", stufe: "mittel", seed: 101 }, { typ: "scoring", stufe: "mittel", seed: 103 }]
+    // Rechnen ca. 15 % (Scoring, Unterversicherung, Kreditrate, AfA) – der Rest Theorie und Fallbeispiele
+    fragen: ["q-b1", "q-b7", "q-p3", "q-p4", "q-f3", "q-f6", "q-fb2", "q-k1", "q-k2", "q-k6", "q-m1", "q-m4", "q-r1", "q-r3", "q-v1", "q-v3", "q-v5", "q-v14", "q-fb1", "q-i1", "q-i6", "q-i12", "q-i17"],
+    rechnen: [{ typ: "scoring", stufe: "mittel", seed: 103 }]
   },
   B: {
-    fragen: ["q-b2", "q-b4", "q-b5", "q-b9", "q-p1", "q-p2", "q-p9", "q-p11", "q-f1", "q-f4", "q-f9", "q-k3", "q-k5", "q-k9", "q-m2", "q-r2", "q-r5", "q-v2", "q-v7", "q-v13", "q-i2", "q-i5", "q-i15", "q-i16"],
-    rechnen: [{ typ: "investition", stufe: "mittel", seed: 202 }, { typ: "scoring", stufe: "mittel", seed: 204 }]
+    // Rechnen ca. 12 % (Scoring, Finanzierungsbedarf, gewichtete Summe) – der Rest Theorie und Fallbeispiele
+    fragen: ["q-b2", "q-b4", "q-b5", "q-b9", "q-p1", "q-p2", "q-p9", "q-p11", "q-fb3", "q-f1", "q-f4", "q-f9", "q-k3", "q-k5", "q-k8", "q-k9", "q-m2", "q-r2", "q-r5", "q-v2", "q-v13", "q-fb4", "q-i2", "q-i5", "q-i13", "q-i15", "q-i16"],
+    rechnen: [{ typ: "scoring", stufe: "mittel", seed: 204 }]
   }
 };

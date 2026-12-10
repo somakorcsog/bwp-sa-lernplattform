@@ -36,7 +36,7 @@ function startseite(main) {
 ${l ? `<div class="hinweis-box" style="margin-bottom:1rem">${icon("uhr")}<span>Du hast eine Prüfung begonnen, aber noch nicht abgegeben. <button class="btn" id="fortsetzen" type="button" style="margin-left:.5rem">Fortsetzen</button> <button class="btn geist" id="verwerfen" type="button">Verwerfen</button></span></div>` : ""}
 <div class="pruef-wahl">
   ${["A", "B"].map((g) => { const x = g === "A" ? A : B; return `<div class="karte"><span class="ueberzeile">Probe-SA</span><h2 style="margin:0">Gruppe ${g}</h2>
-  <ul><li>${SA_MINUTEN} Minuten – wie am 21.12.</li><li>${x.anzahl} Aufgaben aus allen 8 Themen, ${x.punkte} Punkte</li><li>mit Rechenaufgaben (Investition, Scoring)</li><li>für alle gleich – vergleicht eure Ergebnisse</li></ul>
+  <ul><li>${SA_MINUTEN} Minuten – wie am 21.12.</li><li>${x.anzahl} Aufgaben aus allen 8 Themen, ${x.punkte} Punkte</li><li>vor allem Theorie und Fallbeispiele, ca. 10–15 % Rechnen</li><li>für alle gleich – vergleicht eure Ergebnisse</li></ul>
   <button class="btn gross" data-gruppe="${g}" type="button">Gruppe ${g} starten</button>
   <a class="btn sekundaer" href="#/pruefung/druck/${g}">${icon("pruefung", 18)} Drucken / PDF</a></div>`; }).join("")}
   <div class="karte"><span class="ueberzeile">Kurz & flexibel</span><h2 style="margin:0">Schnelltest</h2>
