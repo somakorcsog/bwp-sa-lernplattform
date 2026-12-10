@@ -1,0 +1,21 @@
+// Konfiguration des KI-Vermittlers (Cloudflare Worker, Gratis-Plan).
+// Geheimnisse (GEMINI_KEY, ZUGANGSCODE) stehen NICHT hier, sondern werden mit `wrangler secret put` gesetzt.
+{
+  "name": "bwp-ki",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "vars": {
+    "MODELL": "gemini-3.1-flash-lite",
+    // Google erlaubt gratis 500 Anfragen pro Tag und Projekt – wir bleiben darunter
+    "TAGESLIMIT": "450"
+  },
+  "kv_namespaces": [{ "binding": "KV", "id": "cb4afd011b144bf0af118d049940c885" }],
+  "ratelimits": [
+    // pro Browser: 4 Fragen pro Minute
+    { "name": "LIMIT_BROWSER", "namespace_id": "4201", "simple": { "limit": 4, "period": 60 } },
+    // alle zusammen: 14 pro Minute (Google-Gratis-Limit: 15)
+    { "name": "LIMIT_GESAMT", "namespace_id": "4202", "simple": { "limit": 14, "period": 60 } }
+  ],
+  "observability": { "enabled": false }
+}
