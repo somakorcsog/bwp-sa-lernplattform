@@ -4,7 +4,7 @@ import { themen, themaById } from "../data/themen.js";
 import { fragen, frageById, probeSA } from "../data/quiz.js";
 import { rechenTypen, pruefeFeld } from "../rechnen.js";
 import { zustand, laufendSetzen, pruefungSpeichern, frageErgebnis, rechenErgebnis, frageGewicht } from "../store.js";
-import { icon, esc, balken, gewichtetZiehen, noteFuer, NOTEN, zahl, toast } from "../ui.js";
+import { icon, esc, balken, gewichtetZiehen, noteFuer, NOTEN, zahl, toast, prozentText } from "../ui.js";
 import { frageHTML, frageAktivieren, antwortLesen, istBeantwortet, bewerten, loesungHTML, selbstHTML, TYP_NAMEN, reihenfolgenZuruecksetzen } from "../fragen-ui.js";
 import { felderHTML, felderLesen, felderBewerten } from "./rechnen.js";
 
@@ -45,7 +45,7 @@ ${l ? `<div class="hinweis-box" style="margin-bottom:1rem">${icon("uhr")}<span>D
 </div>
 <div class="karte" style="margin-top:1rem"><h3>Notenschlüssel <small>(Richtwert, nicht der offizielle eurer Lehrkraft)</small></h3>
 <div class="zeile">${NOTEN.map((n) => `<span class="status-pill">${n.text}: ${n.ab ? `ab ${n.ab} %` : "unter 50 %"}</span>`).join("")}</div></div>
-${bisher.length ? `<div class="karte"><h3>Deine letzten Prüfungen</h3><div class="stapel">${bisher.map((p) => `<div class="zeile zwischen"><span>${esc(p.titel)} <small>· ${new Date(p.datum).toLocaleDateString("de-AT")}</small></span><b>${Math.round(p.prozent)} % · ${noteFuer(p.prozent).text}</b></div>`).join("")}</div></div>` : ""}`;
+${bisher.length ? `<div class="karte"><h3>Deine letzten Prüfungen</h3><div class="stapel">${bisher.map((p) => `<div class="zeile zwischen"><span>${esc(p.titel)} <small>· ${new Date(p.datum).toLocaleDateString("de-AT")}</small></span><b>${prozentText(p.prozent)} · ${noteFuer(p.prozent).text}</b></div>`).join("")}</div></div>` : ""}`;
 
   main.querySelectorAll("[data-gruppe]").forEach((b) => (b.onclick = () => starten(main, { art: b.dataset.gruppe, titel: `Probe-SA Gruppe ${b.dataset.gruppe}`, items: probeItems(b.dataset.gruppe), dauer: SA_MINUTEN })));
   main.querySelector("#st-themen").onclick = (e) => {
@@ -215,7 +215,7 @@ function ergebnis(main, p) {
   });
   const erreicht = zeilen.reduce((s, z) => s + z.erg.erreicht, 0);
   const max = zeilen.reduce((s, z) => s + z.erg.max, 0);
-  const prozent = max ? (erreicht / max) * 100 : 0;
+  const prozent = max ? Math.round((erreicht / max) * 100 * 1e6) / 1e6 : 0; // Rundung gegen Kommafehler (z. B. 88,99999 statt 89)
   const note = noteFuer(prozent);
 
   // Nur einmal speichern (beim ersten Anzeigen)
@@ -233,7 +233,7 @@ function ergebnis(main, p) {
   const symbol = (anteil) => (anteil >= 0.999 ? ["check", "gut"] : anteil > 0 ? ["info", "teil"] : ["kreuz", "schlecht"]);
   main.innerHTML = `<header class="kopf"><div><span class="ueberzeile">${esc(p.titel)} · Ergebnis</span><h1>Deine Auswertung</h1></div></header>
 <div class="karte" style="margin-bottom:1rem"><div class="ergebnis-kopf">
-  <div><div class="note-gross">${Math.round(prozent)} %</div><small>${zahl(erreicht, erreicht % 1 ? 1 : 0)} von ${max} Punkten</small></div>
+  <div><div class="note-gross">${prozentText(prozent)}</div><small>${zahl(erreicht, erreicht % 1 ? 1 : 0)} von ${max} Punkten</small></div>
   <div><span class="status-pill ${note.note <= 4 ? "fertig" : ""}" style="font-size:1rem;padding:.3rem .8rem">Note ${note.note} · ${note.text}</span>
   <p class="klein" style="margin:.4rem 0 0">Richtwert nach dem Notenschlüssel dieser Seite – nicht der offizielle eurer Lehrkraft.</p></div>
 </div></div>
@@ -262,6 +262,8 @@ function ergebnis(main, p) {
 export function render(main) {
   const l = zustand().laufend;
   // Bereits abgegeben, aber Auswertung nicht fertig (z. B. neu geladen) → dort weitermachen
-  if (l?.abgegeben) auswerten(main); else startseite(main);
+  // Zeit abgelaufen, während die Seite zu war → sofort automatisch abgeben (nicht erst „Fortsetzen“ anbieten)
+  const abgelaufen = l?.dauer && Date.now() >= l.start + l.dauer * 60000;
+  if (l?.abgegeben || abgelaufen) auswerten(main); else startseite(main);
   return () => { clearInterval(timer); timer = null; };
 }

@@ -17,9 +17,9 @@ export function zufall(seed = Date.now()) {
   return r;
 }
 
-// ---------- Zahlenformat (österreichisch: 1.234,56) ----------
+// ---------- Zahlenformat 1.234,56 (de-DE, weil de-AT in neuen Browsern Leerzeichen als Tausenderpunkt nimmt) ----------
 export function fmt(zahl, dez = 0) {
-  return zahl.toLocaleString("de-AT", { minimumFractionDigits: dez, maximumFractionDigits: dez });
+  return zahl.toLocaleString("de-DE", { minimumFractionDigits: dez, maximumFractionDigits: dez });
 }
 const eur = (z, d = 0) => `${fmt(z, d)} €`;
 export const runde = (z, d = 2) => Math.round(z * 10 ** d) / 10 ** d;
@@ -55,7 +55,9 @@ export function investition(seed, stufe = "schwer") {
   do {
     a = maschine(r, "Maschine A");
     b = maschine(r, "Maschine B");
-  } while (a.gewinn <= 0 || b.gewinn <= 0 || a.kosten === b.kosten || a.gewinn === b.gewinn);
+    // eindeutige Entscheidung bei allen 4 Verfahren und realistische Rentabilität (max. 60 %)
+  } while (a.gewinn <= 0 || b.gewinn <= 0 || a.kosten === b.kosten || a.gewinn === b.gewinn
+    || a.rent === b.rent || a.amort === b.amort || a.rent > 60 || b.rent > 60);
 
   const tabelle = `<table class="vergleich"><thead><tr><th></th><th>${a.name}</th><th>${b.name}</th></tr></thead><tbody>
 <tr><th>Anschaffungswert</th><td>${eur(a.aw)}</td><td>${eur(b.aw)}</td></tr>
@@ -229,7 +231,8 @@ export function pruefeFeld(feld, eingabe) {
 
 export function leseZahl(text) {
   if (text === undefined || text === null) return null;
-  let t = String(text).trim().replace(/\s|€|%/g, "");
+  // Leerzeichen, €, %, Einheiten wie „Jahre“/„Stk.“ entfernen
+  let t = String(text).trim().replace(/\s|€|%/g, "").replace(/(jahre?|j|stk|stück|euro|eur)\.?$/i, "");
   if (!t) return null;
   if (t.includes(",")) t = t.replace(/\./g, "").replace(",", ".");
   else if (/^\d{1,3}(\.\d{3})+$/.test(t)) t = t.replace(/\./g, "");

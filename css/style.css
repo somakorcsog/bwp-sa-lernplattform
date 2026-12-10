@@ -508,3 +508,7 @@ select:focus, .eingabe:focus, .luecke:focus { border-color: var(--primaer); outl
 .ki-datenschutz summary { cursor: pointer; font-weight: 650; display: flex; gap: .4rem; align-items: center; min-height: 36px; }
 .ki-datenschutz ul { margin-top: .4rem; }
 .ki-knopf .ic { color: var(--primaer); }
+
+/* Größere Tippfläche für Zurück-Links und Themen-Links (mind. 44 px hoch) */
+.zurueck-link, .themen-ergebnis a { display: inline-flex; align-items: center; min-height: 44px; }
+.zurueck-link { margin: -12px 0; }

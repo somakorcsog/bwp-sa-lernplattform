@@ -33,9 +33,11 @@ export const NOTEN = [
   { ab: 0, note: 5, text: "Nicht genügend" }
 ];
 export const noteFuer = (prozent) => NOTEN.find((n) => prozent >= n.ab);
+// Prozent abrunden (nicht aufrunden), damit Anzeige und Note zusammenpassen: 88,6 % → „88,6 %“ (Gut), nie „89 % · Gut“
+export const prozentText = (p) => `${(Math.floor(p * 10) / 10).toLocaleString("de-DE", { maximumFractionDigits: 1 })} %`;
 
-export const prozent = (z, d = 0) => `${(z * 100).toLocaleString("de-AT", { maximumFractionDigits: d })} %`;
-export const zahl = (z, d = 0) => Number(z).toLocaleString("de-AT", { minimumFractionDigits: d, maximumFractionDigits: d });
+export const prozent = (z, d = 0) => `${(z * 100).toLocaleString("de-DE", { maximumFractionDigits: d })} %`;
+export const zahl = (z, d = 0) => Number(z).toLocaleString("de-DE", { minimumFractionDigits: d, maximumFractionDigits: d });
 
 // Quellen-Kennzeichnung
 export const QUELLEN = {
@@ -113,4 +115,26 @@ export function norm(text) {
   return String(text ?? "").toLowerCase().trim()
     .replace(/ß/g, "ss").replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue")
     .replace(/[^a-z0-9]+/g, " ").trim();
+}
+
+// Tippfehler-Abstand (Levenshtein): wie viele Buchstaben muss man ändern?
+function abstand(a, b) {
+  const d = Array.from({ length: a.length + 1 }, (_, i) => [i]);
+  for (let j = 1; j <= b.length; j++) d[0][j] = j;
+  for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++)
+    d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+  return d[a.length][b.length];
+}
+
+// Kurzantwort/Lücke prüfen: exakt, mit Artikel davor („der Selbstbehalt“) oder mit 1 Tippfehler bei langen Wörtern
+const ARTIKEL = /^(der|die|das|dem|den|des|ein|eine|einen|einem|jede|jeder|jedes|pro|vom|von|im|am|zum|zur)\s+/;
+export function passt(eingabe, erlaubt) {
+  const e = norm(eingabe).replace(ARTIKEL, "");
+  if (!e) return false;
+  return erlaubt.some((x) => {
+    const r = norm(x);
+    if (e === r) return true;
+    if (r.length >= 6 && !/\d/.test(r) && abstand(e, r) <= 1) return true;
+    return false;
+  });
 }

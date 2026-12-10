@@ -37,7 +37,7 @@ function themaSeite(main, t) {
   const idx = themen.indexOf(t);
   const vor = themen[idx - 1], nach = themen[idx + 1];
   const p = themaFortschritt(t.id);
-  main.innerHTML = `<header class="kopf f-${t.farbe}"><div><a href="#/lernen" class="klein">← Alle Themen</a>
+  main.innerHTML = `<header class="kopf f-${t.farbe}"><div><a href="#/lernen" class="klein zurueck-link">← Alle Themen</a>
 <div class="zeile" style="margin-top:.5rem"><span class="themen-nr">${t.nr}</span><h1 style="margin:0">${t.titel}</h1></div>
 <p style="margin-top:.5rem">${t.kurz} <small>(Unterricht: ${t.datum})</small></p></div>
 <div class="zeile">${kiKnopf("Frag die KI", 'id="ki-thema"')}<a class="btn sekundaer" href="#/karten/${t.id}">${icon("karten", 18)} Karten</a><a class="btn sekundaer" href="#/quiz/${t.id}">${icon("quiz", 18)} Quiz</a></div></header>

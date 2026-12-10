@@ -39,7 +39,14 @@ function format(text) {
 }
 
 async function anfrage(daten) {
-  const r = await fetch(`${KI_URL}/chat`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(daten) });
+  // Nach 60 Sekunden abbrechen, damit der Chat nicht ewig „denkt“
+  let r;
+  try {
+    r = await fetch(`${KI_URL}/chat`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(daten), signal: AbortSignal.timeout(60000) });
+  } catch (e) {
+    if (e.name === "TimeoutError") return { fehler: "zeit", text: "Die KI braucht gerade zu lange. Bitte stell die Frage nochmal." };
+    throw e;
+  }
   const j = await r.json().catch(() => ({ fehler: "format", text: "Unerwartete Antwort vom Server." }));
   return j;
 }

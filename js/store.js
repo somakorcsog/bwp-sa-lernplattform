@@ -15,8 +15,17 @@ let daten = laden();
 
 function laden() {
   try {
-    const roh = localStorage.getItem(SCHLUESSEL);
-    return roh ? { ...leer(), ...JSON.parse(roh) } : leer();
+    const roh = JSON.parse(localStorage.getItem(SCHLUESSEL) || "{}");
+    const d = leer();
+    if (!roh || typeof roh !== "object") return d;
+    // Jedes Feld nur übernehmen, wenn es den richtigen Typ hat – beschädigte Teile werden verworfen, der Rest bleibt
+    for (const k of Object.keys(d)) {
+      const v = roh[k];
+      if (k === "laufend") d.laufend = v && typeof v === "object" && Array.isArray(v.items) ? v : null;
+      else if (Array.isArray(d[k])) d[k] = Array.isArray(v) ? v : [];
+      else if (v && typeof v === "object" && !Array.isArray(v)) d[k] = v;
+    }
+    return d;
   } catch {
     return leer();
   }

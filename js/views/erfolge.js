@@ -1,6 +1,6 @@
 // Fortschritt & Erfolge: Lernserie, Meilensteine, Stand je Thema, Daten zurücksetzen
 import { statistik, serie, zustand, heute, allesLoeschen } from "../store.js";
-import { icon, balken, prozent, toast } from "../ui.js";
+import { icon, balken, prozent, toast, prozentText } from "../ui.js";
 
 // Meilensteine: [Titel, Beschreibung, erreicht?]
 function meilensteine(st, se) {
@@ -43,7 +43,7 @@ export function render(main) {
 <p class="klein" style="margin-top:.8rem">Ein Thema gilt ab 80 % als abgeschlossen.</p></div>
 <h2>Meilensteine <small>(${ms.filter((m) => m[2]).length} / ${ms.length})</small></h2>
 <div class="raster raster-3">${ms.map(([t, b, ok]) => `<div class="karte erfolg ${ok ? "erreicht" : ""}"><div class="medaille">${icon(ok ? "stern" : "schloss", 22)}</div><div><h3>${t}</h3><p>${b}</p></div></div>`).join("")}</div>
-${st.pruefungen.length ? `<div class="karte" style="margin-top:1rem"><h2>Prüfungsverlauf</h2><div class="stapel">${st.pruefungen.slice().reverse().map((p) => `<div class="zeile zwischen"><span>${p.titel} <small>· ${new Date(p.datum).toLocaleDateString("de-AT")}</small></span><b>${Math.round(p.prozent)} %</b></div>`).join("")}</div></div>` : ""}
+${st.pruefungen.length ? `<div class="karte" style="margin-top:1rem"><h2>Prüfungsverlauf</h2><div class="stapel">${st.pruefungen.slice().reverse().map((p) => `<div class="zeile zwischen"><span>${p.titel} <small>· ${new Date(p.datum).toLocaleDateString("de-AT")}</small></span><b>${prozentText(p.prozent)}</b></div>`).join("")}</div></div>` : ""}
 <div class="karte" style="margin-top:1.5rem"><h3>Fortschritt zurücksetzen</h3><p class="klein">Löscht alle Karten-Fächer, Quiz-Ergebnisse, Prüfungen und die Serie in diesem Browser. Das kann nicht rückgängig gemacht werden.</p>
 <button class="btn sekundaer" id="reset" type="button">${icon("muell", 18)} Alles zurücksetzen</button></div>`;
 

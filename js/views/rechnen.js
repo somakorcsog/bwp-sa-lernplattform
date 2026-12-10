@@ -51,7 +51,7 @@ function aufgabeSeite(main, typ) {
   function zeigen() {
     const a = typ.gen(seed, stufe);
     versucht = false;
-    main.innerHTML = `<header class="kopf"><div><a href="#/rechnen" class="klein">← Alle Rechenarten</a><h1 style="margin-top:.4rem">${typ.titel}</h1></div>
+    main.innerHTML = `<header class="kopf"><div><a href="#/rechnen" class="klein zurueck-link">← Alle Rechenarten</a><h1 style="margin-top:.4rem">${typ.titel}</h1></div>
 <div class="chips" id="stufen" role="group" aria-label="Schwierigkeit">${STUFEN.map(([k, n]) => `<button type="button" class="chip" data-s="${k}" aria-pressed="${stufe === k}">${n}</button>`).join("")}</div></header>
 <div class="karte stapel" id="aufgabe">
   <div class="zeile zwischen"><h2 style="margin:0">${a.titel}</h2><small>${esc(a.quelle || "")}</small></div>

@@ -1,5 +1,5 @@
 // Darstellung, Auslesen und Bewertung aller Fragetypen (gemeinsam für Quiz, Prüfung und Schwächen-Training).
-import { esc, mischen, norm, icon, zahl } from "./ui.js";
+import { esc, mischen, norm, icon, zahl, passt } from "./ui.js";
 import { leseZahl } from "./rechnen.js";
 
 const halb = (x) => Math.round(x * 2) / 2; // Teilpunkte auf 0,5 runden
@@ -130,8 +130,8 @@ export function bewerten(f, a = {}) {
       break;
     }
     case "match": anteil = f.paare.filter(([, r], i) => w?.[i] === r).length / f.paare.length; break;
-    case "gap": anteil = f.luecken.filter((ok, i) => ok.map(norm).includes(norm(w?.[i]))).length / f.luecken.length; break;
-    case "short": anteil = f.antworten.map(norm).includes(norm(w)) ? 1 : 0; break;
+    case "gap": anteil = f.luecken.filter((ok, i) => passt(w?.[i], ok)).length / f.luecken.length; break;
+    case "short": anteil = passt(w, f.antworten) ? 1 : 0; break;
     case "zahl": { const z = leseZahl(w); anteil = z !== null && Math.abs(z - f.richtig) <= (f.toleranz ?? 0) + 1e-9 ? 1 : 0; break; }
     case "order": {
       const ord = w || [];
