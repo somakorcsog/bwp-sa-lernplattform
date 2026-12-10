@@ -7,6 +7,7 @@ import { zustand, laufendSetzen, pruefungSpeichern, frageErgebnis, rechenErgebni
 import { icon, esc, balken, gewichtetZiehen, noteFuer, NOTEN, zahl, toast, prozentText } from "../ui.js";
 import { frageHTML, frageAktivieren, antwortLesen, istBeantwortet, bewerten, loesungHTML, selbstHTML, TYP_NAMEN, reihenfolgenZuruecksetzen } from "../fragen-ui.js";
 import { felderHTML, felderLesen, felderBewerten } from "./rechnen.js";
+import { druckseite } from "./druck.js";
 
 const SA_MINUTEN = 50;
 let schnell = { themen: [], anzahl: 15, minuten: 20 };
@@ -36,7 +37,8 @@ ${l ? `<div class="hinweis-box" style="margin-bottom:1rem">${icon("uhr")}<span>D
 <div class="pruef-wahl">
   ${["A", "B"].map((g) => { const x = g === "A" ? A : B; return `<div class="karte"><span class="ueberzeile">Probe-SA</span><h2 style="margin:0">Gruppe ${g}</h2>
   <ul><li>${SA_MINUTEN} Minuten – wie am 21.12.</li><li>${x.anzahl} Aufgaben aus allen 8 Themen, ${x.punkte} Punkte</li><li>mit Rechenaufgaben (Investition, Scoring)</li><li>für alle gleich – vergleicht eure Ergebnisse</li></ul>
-  <button class="btn gross" data-gruppe="${g}" type="button">Gruppe ${g} starten</button></div>`; }).join("")}
+  <button class="btn gross" data-gruppe="${g}" type="button">Gruppe ${g} starten</button>
+  <a class="btn sekundaer" href="#/pruefung/druck/${g}">${icon("pruefung", 18)} Drucken / PDF</a></div>`; }).join("")}
   <div class="karte"><span class="ueberzeile">Kurz & flexibel</span><h2 style="margin:0">Schnelltest</h2>
   <div><span class="feld-label">Themen (keine Auswahl = alle)</span><div class="chips" id="st-themen">${themen.map((t) => `<button type="button" class="chip" data-t="${t.id}" aria-pressed="${schnell.themen.includes(t.id)}">${t.nr}. ${t.titel.split(" ")[0]}</button>`).join("")}</div></div>
   <div class="zeile"><label style="flex:1"><span class="feld-label">Fragen</span><select id="st-anzahl">${[10, 15, 20, 30].map((n) => `<option ${n === schnell.anzahl ? "selected" : ""}>${n}</option>`).join("")}</select></label>
@@ -259,7 +261,8 @@ function ergebnis(main, p) {
   window.scrollTo(0, 0);
 }
 
-export function render(main) {
+export function render(main, teile = []) {
+  if (teile[0] === "druck") { druckseite(main, teile[1]); return; }
   const l = zustand().laufend;
   // Bereits abgegeben, aber Auswertung nicht fertig (z. B. neu geladen) → dort weitermachen
   // Zeit abgelaufen, während die Seite zu war → sofort automatisch abgeben (nicht erst „Fortsetzen“ anbieten)
