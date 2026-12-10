@@ -52,6 +52,8 @@ async function anfrage(daten) {
 }
 
 // ---------- Zustand des Chats (nur im Speicher, nicht dauerhaft) ----------
+// KI ist für alle offen – Code-Eingabe ausgeblendet (wieder einschalten: false setzen + CODE_PFLICHT "ja" im Worker)
+const OHNE_CODE = true;
 let codeFehler = ""; // Fehlermeldung im Code-Formular
 let chat = { thema: null, modus: "frage", kontext: "", verlauf: [], laeuft: false };
 
@@ -116,7 +118,7 @@ export function datenschutzHTML() {
 
 function zeichnen() {
   const p = panel();
-  const code = einstellung("kiCode");
+  const code = OHNE_CODE || einstellung("kiCode");
   const t = chat.thema && themaById[chat.thema];
   p.innerHTML = `<header class="ki-kopf"><div><b>${icon("glueh", 18)} KI-Lernassistent</b><small>${MODUS_TEXT[chat.modus]}${t ? ` · ${esc(t.titel)}` : " · alle Themen"}</small></div>
 <button type="button" class="icon-btn klein" id="ki-zu" aria-label="Schließen">${icon("kreuz", 18)}</button></header>
@@ -179,7 +181,7 @@ async function senden(text) {
     a = { fehler: "netz", text: "Keine Verbindung zur KI. Prüfe dein Internet oder versuch es später." };
   }
   chat.laeuft = false;
-  if (a.fehler === "code") { einstellung("kiCode", ""); codeFehler = a.text; chat.verlauf.pop(); zeichnen(); return; }
+  if (a.fehler === "code" && !OHNE_CODE) { einstellung("kiCode", ""); codeFehler = a.text; chat.verlauf.pop(); zeichnen(); return; }
   chat.verlauf.push(a.fehler ? { rolle: "ki", fehler: true, text: a.text || "Unbekannter Fehler." } : { rolle: "ki", antwort: a });
   chat.kontext = ""; // Zusatzkontext nur für die erste Frage mitschicken
   zeichnen();
@@ -192,7 +194,7 @@ export function kiOeffnen({ thema = null, modus = "frage", kontext = "", frage =
   p.hidden = false;
   document.body.classList.add("ki-offen");
   zeichnen();
-  if (frage && einstellung("kiCode")) senden(frage);
+  if (frage && (OHNE_CODE || einstellung("kiCode"))) senden(frage);
 }
 
 // Button-Baustein für andere Seiten

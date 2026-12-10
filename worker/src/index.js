@@ -1,6 +1,6 @@
 // Cloudflare Worker: sicherer Vermittler zwischen Lernseite und Gemini.
 // Der Gemini-Key liegt nur hier als Secret (GEMINI_KEY), nie im Browser.
-// Schutz: Zugangscode, Limit pro Browser und Minute, Tageslimit für alle, Not-Aus (KV-Schlüssel "status").
+// Schutz: Zugangscode (abschaltbar über CODE_PFLICHT), Limit pro Browser und Minute, Tageslimit für alle, Not-Aus (KV-Schlüssel "status").
 import { wissenstext, abschnittIds, themenIds } from "./wissen.js";
 import { systemText, antwortSchema, MODI } from "./regeln.js";
 
@@ -45,7 +45,8 @@ async function chat(request, env) {
   let body;
   try { body = await request.json(); } catch { return fehler(request, "ungueltig", "Ungültige Anfrage.", 400); }
 
-  if (!env.ZUGANGSCODE || !gleich(body.code, env.ZUGANGSCODE)) return fehler(request, "code", "Der Zugangscode stimmt nicht.", 401);
+  // Zugangscode nur prüfen, wenn CODE_PFLICHT = "ja" (derzeit offen für alle; Limits gelten trotzdem)
+  if (env.CODE_PFLICHT === "ja" && (!env.ZUGANGSCODE || !gleich(body.code, env.ZUGANGSCODE))) return fehler(request, "code", "Der Zugangscode stimmt nicht.", 401);
 
   const st = await status(env);
   if (!st.aktiv) return fehler(request, "aus", "Der KI-Assistent ist gerade ausgeschaltet.", 503);

@@ -8,7 +8,9 @@
   "vars": {
     "MODELL": "gemini-3.1-flash-lite",
     // Google erlaubt gratis 500 Anfragen pro Tag und Projekt – 20 Puffer für Wiederholungsversuche bei Serverfehlern
-    "TAGESLIMIT": "480"
+    "TAGESLIMIT": "480",
+    // "ja" = Zugangscode nötig, "nein" = KI für alle offen
+    "CODE_PFLICHT": "nein"
   },
   "kv_namespaces": [{ "binding": "KV", "id": "cb4afd011b144bf0af118d049940c885" }],
   "ratelimits": [
