@@ -23,8 +23,8 @@ const json = (request, daten, status = 200) =>
   new Response(JSON.stringify(daten), { status, headers: { "Content-Type": "application/json; charset=utf-8", ...cors(request) } });
 const fehler = (request, code, text, status) => json(request, { fehler: code, text }, status);
 
-// Tag in Wiener Zeit (Google setzt sein Tageslimit um Mitternacht Pazifik-Zeit zurück; wir zählen vorsichtig pro Wiener Tag)
-const heute = () => new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Vienna" });
+// Tag in Pazifik-Zeit – genau wie Google: Das Gratis-Tageslimit wird um Mitternacht Pazifik-Zeit (= 9:00 Uhr in Wien) zurückgesetzt
+const heute = () => new Date().toLocaleDateString("sv-SE", { timeZone: "America/Los_Angeles" });
 
 // Vergleich in konstanter Zeit (verrät nicht, wie viele Zeichen des Codes stimmen)
 function gleich(a = "", b = "") {
