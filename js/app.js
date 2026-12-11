@@ -90,10 +90,24 @@ function route() {
   document.title = `${bereich.name} · BWP-SA Lernplattform`;
   navZeichnen(bereich.pfad);
   $("#mehr-blatt").hidden = true;
-  window.scrollTo(0, 0);
+  window.scrollTo({ top: 0, behavior: "instant" });
 }
 
 window.addEventListener("hashchange", route);
+
+// „Nach oben“-Knopf: erscheint erst, wenn man weit genug nach unten gescrollt hat
+const nachOben = $("#nach-oben");
+nachOben.innerHTML = icon("pfeilO", 22);
+let obenGeplant = false;
+window.addEventListener("scroll", () => {
+  if (obenGeplant) return;
+  obenGeplant = true;
+  requestAnimationFrame(() => { nachOben.hidden = window.scrollY < 700; obenGeplant = false; });
+}, { passive: true });
+nachOben.onclick = () => {
+  window.scrollTo({ top: 0 }); // weich durch scroll-behavior im CSS (außer bei „weniger Bewegung“)
+  $("#inhalt").focus({ preventScroll: true }); // Tastatur-Fokus wieder an den Seitenanfang
+};
 // Nach Lernaktionen den Schwächen-Zähler aktualisieren
 window.addEventListener("fortschritt", () => navZeichnen((location.hash.replace(/^#\/?/, "").split("/")[0]) || ""));
 route();
