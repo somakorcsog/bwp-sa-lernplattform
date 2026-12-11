@@ -47,7 +47,7 @@ export function quizSitzung(main, liste, { zurueck, titel = "Quiz" } = {}) {
     const t = themaById[f.thema];
     main.innerHTML = `<header class="quiz-kopf"><button class="btn geist" id="ende" type="button">${icon("pfeilL", 18)} Beenden</button>
 ${balken(pos / liste.length)}<small>${pos + 1} / ${liste.length}</small></header>
-<div class="karte" style="max-width:760px;margin:0 auto">
+<div class="karte themen-akzent f-${t.farbe}" style="max-width:760px;margin:0 auto">
   <div class="zeile zwischen" style="margin-bottom:.8rem"><span class="status-pill f-${t.farbe}" style="color:var(--farbe)">${t.titel}</span><span class="typ-tag">${TYP_NAMEN[f.typ]} · ${f.punkte} P.</span></div>
   <form id="frage-form">${frageHTML(f)}<div id="rm"></div>
   <div class="aktionen"><button class="btn" id="pruefen" type="submit" disabled>Antwort prüfen</button></div></form>

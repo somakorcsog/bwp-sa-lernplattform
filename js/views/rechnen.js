@@ -40,7 +40,7 @@ export function felderBewerten(root, aufgabe, werte) {
 function uebersicht(main) {
   main.innerHTML = `<header class="kopf"><div><span class="ueberzeile">Rechnen</span><h1>Rechenaufgaben üben</h1>
 <p>Jede Aufgabe ist neu gewürfelt. Rechne zuerst selbst – den Lösungsweg siehst du erst nach dem Prüfen.</p></div></header>
-<div class="raster raster-2">${rechenTypen.map((r) => `<a class="karte themen-karte" href="#/rechnen/${r.id}"><div class="zeile">${icon("rechnen")}<h3>${r.titel}</h3></div><p>${r.beschreibung}</p><span class="btn sekundaer">Üben ${icon("pfeilR", 16)}</span></a>`).join("")}</div>
+<div class="raster zwei-mal-zwei">${rechenTypen.map((r) => `<a class="karte themen-karte" href="#/rechnen/${r.id}"><div class="zeile">${icon("rechnen")}<h3>${r.titel}</h3></div><p>${r.beschreibung}</p><span class="btn sekundaer">Üben ${icon("pfeilR", 16)}</span></a>`).join("")}</div>
 <div class="hinweis-box" style="margin-top:1rem">${icon("info")}<span>Zahlen kannst du so eingeben, wie du willst: 1.234,56 oder 1234,56 oder 1234.56. Kleine Rundungsunterschiede (Cent) werden akzeptiert.</span></div>`;
 }
 

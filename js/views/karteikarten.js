@@ -67,7 +67,7 @@ function sitzung(main, stapel) {
 ${balken(erledigt / gesamt)}<small>${erledigt} / ${gesamt}</small></header>
 <div class="karten-buehne">
   <button type="button" class="lernkarte" id="karte" aria-label="Karte umdrehen">
-    <div class="kseite vorne"><div class="k-meta"><span class="f-${t.farbe}" style="color:var(--farbe)">${t.titel}</span><span>${st.fach ? `Fach ${st.fach}` : "neu"}</span></div>
+    <div class="kseite vorne themen-akzent f-${t.farbe}"><div class="k-meta"><span class="f-${t.farbe}" style="color:var(--farbe)">${t.titel}</span><span>${st.fach ? `Fach ${st.fach}` : "neu"}</span></div>
       <div class="k-text">${esc(k.frage)}</div><div class="k-hinweis">Tippen zum Umdrehen · Leertaste</div></div>
     <div class="kseite hinten"><div class="k-meta"><span>Antwort</span>${quelleBadge(k.quelle)}</div>
       <div class="k-text">${esc(k.antwort)}</div></div>

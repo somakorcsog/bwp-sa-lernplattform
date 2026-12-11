@@ -567,3 +567,48 @@ select:focus, .eingabe:focus, .luecke:focus { border-color: var(--primaer); outl
 /* Druckblatt am Handy: nie breiter als der Bildschirm */
 .druckblatt { min-width: 0; overflow-wrap: anywhere; box-sizing: border-box; width: 100%; }
 @media screen and (max-width: 700px) { .druckblatt .d-angabe, .druckblatt .d-felder { display: block; overflow-x: auto; } .d-strich.lang { width: 7em; } }
+
+/* ==========================================================
+   Design-Feinschliff (Dez. 2026)
+   ========================================================== */
+@media screen {
+  /* Themenfarbe als farbiger Streifen oben (Quizfrage, Karteikarte, Lernstoff-Kopf) */
+  .themen-akzent { border-top: 4px solid var(--farbe) !important; }
+  .kopf[class*="f-"] { border-left: 4px solid var(--farbe); padding-left: 1rem; }
+
+  /* Rechnen: immer 2 × 2 statt 3 + 1 */
+  .zwei-mal-zwei { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+
+  /* Ruhige Hover-/Klick-Rückmeldung */
+  .chip { transition: background .15s, border-color .15s, color .15s, transform .1s; }
+  .chip:hover { border-color: var(--farbe, var(--primaer)); color: var(--text); }
+  .chip:active { transform: scale(.97); }
+  .btn.sekundaer:hover { border-color: var(--primaer); }
+  .naechstes { transition: box-shadow .15s, transform .15s; }
+  .naechstes:hover { box-shadow: var(--schatten-hoch); }
+  :focus-visible { outline: 3px solid var(--primaer); outline-offset: 2px; }
+}
+
+@media screen and (max-width: 640px) {
+  .zwei-mal-zwei { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Handy: Themen-Auswahl als kompaktes 2-Spalten-Raster statt langer Liste */
+@media screen and (max-width: 560px) {
+  .chips:has(.punkt) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .4rem; }
+  .chips:has(.punkt) .chip { min-height: 44px; padding: .35rem .6rem; font-size: .8rem; line-height: 1.2; border-radius: 12px; text-align: left; }
+  .chips:has(.punkt) .chip .punkt { flex-shrink: 0; }
+
+  /* Startseite kompakter: Weiterlernen + Tagesziel ohne Scrollen sichtbar */
+  .held-gruss { padding: 1rem; }
+  .held-gruss h1 { font-size: 1.35rem; }
+  .held-gruss > p.klein { display: none; }
+  .countdown { margin: .7rem 0 .8rem; gap: .4rem; }
+  .countdown div { padding: .35rem .6rem; min-width: 0; flex: 1; }
+  .countdown b { font-size: 1.25rem; }
+  .held-gruss .zeile .btn { flex: 1 1 auto; white-space: nowrap; padding-inline: .9rem; }
+  .fortschritt-karte { padding: 1rem; gap: 1rem; }
+  .fortschritt-karte .ring { width: 88px !important; height: 88px !important; }
+  .fortschritt-karte .ring-mitte { font-size: 1.15rem; }
+}
