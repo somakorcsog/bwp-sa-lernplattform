@@ -9,6 +9,25 @@ const TYP_TEXT = { sa: "Wichtig für die SA", fehler: "Häufiger Fehler", korrek
 
 const legende = `<div class="legende"><span>Quellen:</span>${quelleBadge("u")}${quelleBadge("e")}${quelleBadge("b")}</div>`;
 
+function sprungliste(eintraege) {
+  return `<select class="sprungliste" aria-label="Abschnitt auswählen">
+    <option value="">Zum Abschnitt springen …</option>
+    ${eintraege.map((e,i) => `<option value="b${i}">${esc(e.titel)}</option>`).join("")}
+  </select>`;
+}
+
+function spruengeAktivieren(main) {
+  const liste = main.querySelector(".sprungliste");
+  liste.onchange = () => {
+    if (!liste.value) return;
+    const ziel = main.querySelector("#" + liste.value);
+    ziel.tabIndex = -1;
+    ziel.focus({preventScroll:true});
+    ziel.scrollIntoView({block:"start", behavior:"instant"});
+    liste.selectedIndex = 0;
+  };
+}
+
 function blockHTML(b, i) {
   let inhalt = b.intro ? `<p class="intro">${b.intro}</p>` : "";
   if (b.items) {
@@ -42,7 +61,7 @@ function themaSeite(main, t) {
 <div class="zeile" style="margin-top:.5rem"><span class="themen-nr">${t.nr}</span><h1 style="margin:0">${t.titel}</h1></div>
 <p style="margin-top:.5rem">${t.kurz}${t.datum ? ` <small>(Unterricht: ${t.datum})</small>` : ""}</p></div>
 <div class="zeile">${kiKnopf("Frag die KI", 'id="ki-thema"')}<a class="btn sekundaer" href="#/karten/${t.id}">${icon("karten", 18)} Karten</a><a class="btn sekundaer" href="#/quiz/${t.id}">${icon("quiz", 18)} Quiz</a></div></header>
-<div class="lern-layout"><div class="stapel">
+${sprungliste(t.bloecke)}<div class="lern-layout"><div class="stapel">
 <div class="karte">${legende}</div>
 ${t.bloecke.map(blockHTML).join("")}
 <div class="karte zeile zwischen"><div><b>Fertig gelesen?</b><br><small>Kannst du die Antworten ohne Nachlesen erklären?</small></div>
@@ -54,6 +73,7 @@ ${nach ? `<a class="btn geist" href="#/lernen/${nach.id}">${nach.titel} ${icon("
 </nav></div>
 <aside class="inhaltsverz karte" aria-label="Inhalt"><b class="klein">Auf dieser Seite</b>${t.bloecke.map((b, i) => `<a href="#/lernen/${t.id}" data-ziel="b${i}">${esc(b.titel)}</a>`).join("")}</aside></div>`;
 
+  spruengeAktivieren(main);
   main.querySelector("#gelesen").onclick = (e) => {
     alsGelesen(t.id);
     e.currentTarget.disabled = true;
@@ -78,11 +98,13 @@ export function render(main, [id]) {
   if (id === "kontrolle") {
     main.innerHTML = `<a class="zurueck-link" href="#/lernen">← Alle Themen</a>
       <header class="kopf"><div><h1>Kontrollfragen zur SA</h1>
-      <p>Die Lernziele eurer Lehrkraft als Fragen formuliert. Antworte zuerst selbst und öffne dann den Lösungsvorschlag. Die tatsächliche SA kann andere Fälle enthalten.</p>
+      <p>Die Nummern entsprechen den 23 Lernzielen auf dem Kontrollblatt. Die Fragen sind nach Themen gruppiert. Antworte zuerst selbst und öffne dann den Lösungsvorschlag. Die tatsächliche SA kann andere Fälle enthalten.</p>
       <div class="zeile"><a class="btn" href="#/quiz/faelle">8 SA-Aufgaben üben</a>
       <a class="btn sekundaer" href="#/rechnen/planung">Investitionsplan üben</a></div>
       <p class="klein">Lottogewinn und SEPA stammen vom Kontrollblatt. Die sechs weiteren Fälle sind eigene Übungen. Alle Musterlösungen sind Lernhilfen.</p></div></header>
-      ${themen.map(t => `<section class="karte sa-gruppe"><h2><a href="#/lernen/${t.id}">${t.titel} →</a></h2>${t.bloecke.at(-1).html}</section>`).join("")}`;
+      ${sprungliste(themen)}
+      ${themen.map((t,i) => `<section id="b${i}" class="karte sa-gruppe"><h2><a href="#/lernen/${t.id}">${t.titel} →</a></h2>${t.bloecke.at(-1).html}</section>`).join("")}`;
+    spruengeAktivieren(main);
     return;
   }
   const t = id && themaById[id];

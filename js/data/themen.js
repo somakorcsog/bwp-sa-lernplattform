@@ -17,7 +17,7 @@ export const themen = [
         html: `<p>Banken sind <strong>extrem wichtig für eine Volkswirtschaft</strong> („Schmierstoff“) und gleichzeitig <strong>extrem im Umbruch</strong> – wie kaum eine andere Branche.</p>
 <ul>
 <li>ca. <strong>75.000 Mitarbeiter</strong> der Banken in Österreich (Tendenz sinkend)</li>
-<li>Welt ohne Banken: Man müsste sein Geld selbst aufbewahren (Geldtresor).</li>
+<li>Welt ohne Banken: Man müsste sein Geld selbst aufbewahren (Geldtresor). Ein Gaskassier müsste etwa die Gasrechnung persönlich in bar einheben.</li>
 <li>Umbruch: Online-Banking, KI-Berater, digitaler Euro</li>
 </ul>`
       },
@@ -403,7 +403,7 @@ export const themen = [
     bloecke: [
       {
         typ: "merksatz", quelle: "u", titel: "Formel aus dem Unterricht",
-        html: `<p class="formel">Gefahr + Eintrittswahrscheinlichkeit = Risiko</p><p>Das Pluszeichen ist eine Merkhilfe. Frage dich beim Einstufen, wie wahrscheinlich der Schaden ist und wie groß er wäre. Ein kurzer Schauer und ein Unwetter haben bei einer Wanderung unterschiedliche Folgen.</p>`
+        html: `<p class="formel">Gefahr + Eintrittswahrscheinlichkeit = Risiko</p><p>Das Pluszeichen ist eine Merkhilfe. Frage dich beim Einstufen, wie wahrscheinlich der Schaden ist und wie groß er wäre. Ein kurzer Schauer und ein Unwetter haben bei einer Wanderung unterschiedliche Folgen. Den Regen selbst kannst du nicht beeinflussen, deine Planung schon.</p><p><strong>Eine Firma liefert auf Rechnung.</strong> Sie kann das Ausfallrisiko vermeiden, indem sie nur gegen Vorkasse liefert. Eine Anzahlung vermindert den offenen Betrag. Eine Zahlungsgarantie sichert ihn gegen Provision ab. Bei einem kleinen Restbetrag kann die Firma das Risiko auch selbst tragen.</p>`
       },
       {
         typ: "text", quelle: "e", titel: "Was heißt das?",
@@ -483,11 +483,11 @@ export const themen = [
       {
         typ: "begriffe", quelle: "u", titel: "Wichtige Begriffe",
         items: [
-          ["Unterversicherung", "Die Versicherungssumme ist kleiner als der Wert. Beispiel aus dem Unterricht: Wohnung nur auf 50.000 € versichert → von jedem Schaden bekommt man nur die Hälfte."],
+          ["Unterversicherung", "Die Versicherungssumme ist kleiner als der Wert. Beispiel aus dem Unterricht: Wert 100.000 €, versichert sind 50.000 €. Bei anteiligem Ersatz erhält man für einen Schaden von 4.000 € nur 2.000 €."],
           ["Überversicherung", "100.000 € versichert, aber nur 50.000 € wert → man zahlt eine höhere Versicherungsprämie, ersetzt wird trotzdem nur der tatsächliche Wert."],
-          ["Selbstbehalt", "Schäden unter einem bestimmten Betrag zahlt man selbst."],
+          ["Selbstbehalt", "Diesen Teil eines Schadens trägt man selbst. Bei 500 € gedecktem Schaden und 150 € fixem Selbstbehalt zahlt die Versicherung 350 €."],
           ["Kulanz", "Die Versicherung findet eine „nette Lösung“ (Entgegenkommen), obwohl sie nicht müsste (z. B. wegen Treue)."],
-          ["Bündelversicherung", "Zusammenschluss: Man schließt mehrere Versicherungen auf einmal ab → billiger."]
+          ["Bündelversicherung", "Zusammenschluss: Man schließt mehrere Versicherungen auf einmal ab. Das kann günstiger sein."]
         ]
       },
       {
@@ -521,10 +521,17 @@ export const themen = [
 <ul>
 <li><strong>Kulanz</strong> gibt es nach Regeln (bei nicht so großen Schäden); bei Unfall-Folgeschäden oft keine Kulanz.</li>
 <li><strong>Junge Leute</strong> sollten eine <strong>Haushaltsversicherung</strong> haben – mit Haftpflicht ist sie günstig.</li>
-<li>Bei Lebens- und Krankenversicherung kann man nicht „rausgeworfen“ werden (teurer, aber man verliert sie nicht).</li>
+<li>Der Gast betonte den langfristigen Schutz bei Lebens- und Krankenversicherungen. Welche Kündigungsregeln gelten, hängt vom Vertrag und der Versicherungsart ab.</li>
 <li>Bei Versicherungen zählt <strong>Vertrauen</strong>: Eine gute Versicherung ist eine, der man vertraut.</li>
-<li>Großer Schadensfall: Fluten → Schaden über 130 Mio. €. Neue Herausforderung: Betrug mit KI-Software.</li>
-<li>Die Bedeutung der Krankenversicherung wird in Zukunft steigen.</li>
+<li>Großer Schadensfall: Hochwasser kann gleichzeitig viele Haushalte treffen. Neue Herausforderung: Betrug mit KI-Software.</li>
+<li>Der Gast erwartet, dass Krankenversicherungen wichtiger werden.</li>
+</ul><p><strong>„Echt sein zahlt sich aus.“</strong> Gute Beratung beginnt mit Zuhören. Greife die Worte des Gegenübers auf und frage nach, ob du das Anliegen richtig verstanden hast. Auch Freunden und Familie sollte man nur passenden Schutz anbieten.</p>
+<p><strong>So begründest du deine Meinung.</strong> Ich stimme zu, weil ein teurer Tarif nicht automatisch zu meinem Alltag passt. Wenn ich selten verreise, prüfe ich zuerst, wie oft ich den zusätzlichen Reiseschutz tatsächlich nutzen würde.</p>
+<p><strong>Berufsweg und Arbeitsalltag</strong></p><ul>
+<li>Genannte Ausbildungswege waren die Lehre zum Versicherungskaufmann, HLW mit Kolleg und Wirtschaftsinformatik. Der Gast erzählte auch vom Studium an der WU neben der Arbeit im Webbereich.</li>
+<li>Vom Außendienst bei der Wiener Städtischen ging es über die Zusammenarbeit mit Banken und das Vertriebscontrolling mit Datenbanken zur IT-Vertriebskoordination und zur Rolle als Service Lead.</li>
+<li>Als „Dolmetscher“ zwischen Vertrieb und IT erklärt man, was die Beratung braucht, und gestaltet Software mit. Wer vorher auf Papier gearbeitet hat, braucht Zeit für den Umstieg.</li>
+<li>Kontakt mit Menschen, Mitgestaltung und wechselnde Aufgaben stehen vielen Besprechungen, langen Entscheidungen und Kompromissen gegenüber. Rat des Gastes war, verschiedene Tätigkeiten auszuprobieren.</li>
 </ul>`
       },
       {
@@ -653,7 +660,7 @@ export const themen = [
       {
         typ: "beispiel", quelle: "u", titel: "Beispiel aus dem Unterricht (Schulnotensystem)",
         html: `<table class="vergleich"><thead><tr><th>Kriterium</th><th>Gewichtung</th><th>Fritz</th><th><s>Franz</s></th><th>Sepp</th></tr></thead><tbody>
-<tr><th>Hobby</th><td>70 %</td><td>4 → Note 2 → 2 × 0,7 = 1,4</td><td rowspan="3" class="ko">KO</td><td>7 → Note 1 → 1 × 0,7 = 0,7</td></tr>
+<tr><th>Hobby</th><td>70 %</td><td>4 → Note 2 → 2 × 0,7 = 1,4</td><td rowspan="3" class="ko">158 cm · außer Wertung</td><td>7 → Note 1 → 1 × 0,7 = 0,7</td></tr>
 <tr><th>Größe</th><td>10 %</td><td>170 cm → Note 1 → 0,1</td><td>190 cm → Note 2 → 0,2</td></tr>
 <tr><th>Geld (Einkommen)</th><td>20 %</td><td>3.000 € → Note 2 → 0,4</td><td>1.500 € → Note 1 → 0,2</td></tr>
 <tr class="summe"><th>Summe</th><td>100 %</td><td>1,9 → Platz 2</td><td>–</td><td><strong>1,1 → Platz 1</strong></td></tr>
@@ -688,11 +695,15 @@ import { kontrolle, zusatz } from "./kontrolle.js";
 for (const [id, quelle, titel, text] of zusatz) {
   themen.find(t => t.id === id).bloecke.push({typ:"text", quelle, titel, html:"<p>"+text+"</p>"});
 }
+themen.find(t => t.id === "investition").bloecke.push({
+  typ:"beispiel", quelle:"u", titel:"Liquidität trotz großem Vermögen?",
+  html:"<p>Du besitzt ein Schloss, aber morgen ist eine Rechnung fällig. Bis jemand das Schloss kauft, können Monate vergehen. <strong>Liquidität</strong> bedeutet, dass du fällige Zahlungen rechtzeitig leisten kannst. Deshalb prüfst du im Finanzplan, wann Geld eingeht und wann du es brauchst.</p>"
+});
 for (const t of themen) {
   const fragen = kontrolle.filter(([id]) => id === t.id);
   t.bloecke.push({typ:"text", quelle:"e", titel:"Kontrollfragen zur SA",
-    html: fragen.map(([,frage,antwort,quelle]) =>
-      `<details class="sa-frage"><summary>${frage}</summary><p>${antwort}</p><small>Grundlage · ${quelle}</small></details>`).join("")});
+    html: fragen.map(eintrag => { const [,frage,antwort,quelle] = eintrag; return (
+      `<details class="sa-frage"><summary>${kontrolle.indexOf(eintrag)+1}. ${frage}</summary><p>${antwort}</p><small>Grundlage · ${quelle}</small></details>`); }).join("")});
 }
 
 export const themaById = Object.fromEntries(themen.map((t) => [t.id, t]));

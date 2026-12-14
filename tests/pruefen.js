@@ -74,3 +74,8 @@ if (multi) ok(bewerten(multi, { wahl: [multi.richtig[0]] }).anteil === 0.5, "mul
 
 console.log(fehler ? `${fehler} Fehler gefunden` : "Alles korrekt ✔");
 process.exit(fehler ? 1 : 0);
+
+const nummern = themen.flatMap(t => Array.from(t.bloecke.at(-1).html.matchAll(/<summary>([0-9]+)\. [^<]+<\/summary>/g), m => Number(m[1])));
+if (nummern.length !== 23 || !Array.from({length:23}, (_,i) => nummern.includes(i+1)).every(Boolean)) {
+  throw new Error("Kontrollfragen 1 bis 23 müssen im Lernstoff erscheinen");
+}

@@ -638,3 +638,13 @@ select:focus, .eingabe:focus, .luecke:focus { border-color: var(--primaer); outl
 
 .direkt-ueben { display: grid; align-content: center; gap: .75rem; min-width: 0; }
 .direkt-ueben h2 { margin: 0; }
+
+.sprungliste { display: none; }
+@media (max-width: 1000px) {
+  .sprungliste {
+    display: block; width: 100%; min-height: 46px; margin-bottom: 1rem;
+    padding: .6rem; font-size: 1rem; border: 1px solid var(--rand);
+    border-radius: .75rem; background: var(--flaeche); color: inherit;
+  }
+  .sa-gruppe, .lern-layout [id^="b"] { scroll-margin-top: 5rem; }
+}

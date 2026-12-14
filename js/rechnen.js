@@ -217,7 +217,7 @@ ${stufe === "leicht" ? "" : `<li>Ausgaben gesamt: ${ausgabenListe.map(([, b]) =>
 export function planung(seed, stufe = "mittel") {
   const z = zufall(seed);
   const [gut, preis, jahre] = z.pick([["Computer",900,4],["Software",500,5],["Beleuchtung",2400,8],
-    ["Registrierkassa",1200,8],["Nähmaschine",500,8],["Einrichtung",9500,10],["Klimagerät",800,5]]);
+    ["Registrierkassa",1200,8],["Nähmaschine",500,8],["Einrichtung",9500,10],["Klimagerät",800,5],["Adaptierung Geschäftslokal",30000,25],["Boden im Verkaufsraum",3600,10],["Drucker/Kopierer/Scanner",450,4]]);
   const schwer = stufe === "schwer";
   const inflation = schwer ? z.pick([2,4,5]) : 3;
   const wert = schwer ? preis + 100*z.int(1,8) : preis;
