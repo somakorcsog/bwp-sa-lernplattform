@@ -1,8 +1,9 @@
+import "./kontrolle.mjs";
 // Selbstprüfung: Daten vollständig? Rechnungen korrekt? Aufruf: npm test
 import { themen } from "../js/data/themen.js";
 import { karten } from "../js/data/karten.js";
 import { fragen, probeSA, frageById } from "../js/data/quiz.js";
-import { investition, unterversicherung, scoring, haushaltsplan, pruefeFeld, leseZahl } from "../js/rechnen.js";
+import { rechenTypen, investition, unterversicherung, scoring, haushaltsplan, pruefeFeld, leseZahl } from "../js/rechnen.js";
 
 let fehler = 0;
 const ok = (bed, text) => { if (!bed) { fehler++; console.log("FEHLER:", text); } };
@@ -20,7 +21,7 @@ for (const f of fragen) {
   if (f.typ === "gap") ok((f.text.match(/\{\d\}/g) || []).length === f.luecken.length, "Lückenzahl " + f.id);
 }
 for (const g of ["A", "B"]) for (const id of probeSA[g].fragen) ok(frageById[id], `Probe-SA ${g}: ${id} fehlt`);
-const punkte = (g) => probeSA[g].fragen.reduce((s, id) => s + frageById[id].punkte, 0);
+const punkte = (g) => probeSA[g].fragen.reduce((s, id) => s + frageById[id].punkte, 0) + probeSA[g].rechnen.reduce((s, a) => s + rechenTypen.find(t => t.id === a.typ).gen(a.seed, a.stufe).felder.length, 0);
 console.log(`Themen ${themen.length}, Karten ${karten.length}, Fragen ${fragen.length}, Probe-SA A ${punkte("A")} P., B ${punkte("B")} P.`);
 for (const t of themen) console.log(`  ${t.titel}: ${karten.filter((k) => k.thema === t.id).length} Karten, ${fragen.filter((f) => f.thema === t.id).length} Fragen`);
 

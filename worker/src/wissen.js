@@ -11,6 +11,8 @@ function alsText(html = "") {
   return html
     .replace(/<\/(td|th)>/g, " | ")
     .replace(/<\/(tr|li|p|div|h\d)>|<br\s*\/?>/g, "\n")
+    .replace(/<\/(summary|details|small)>/g, "\n")
+    .replace(/<\/(strong|span|code)><(span|code|small)>/g, " – ")
     .replace(/<li[^>]*>/g, "- ")
     .replace(/<[^>]+>/g, "")
     .replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">")
@@ -37,7 +39,7 @@ export const themenIds = new Set(themen.map((t) => t.id));
 export function wissenstext(themaId) {
   let out = "";
   for (const t of themen) {
-    out += `\n\n## THEMA ${t.nr}: ${t.titel} (Unterricht am ${t.datum})${t.id === themaId ? "  ← DAS GEWÄHLTE THEMA" : ""}\n`;
+    out += `\n\n## THEMA ${t.nr}: ${t.titel}${t.datum ? ` (Unterricht am ${t.datum})` : ""}${t.id === themaId ? "  ← DAS GEWÄHLTE THEMA" : ""}\n`;
     for (const a of abschnitte.filter((x) => x.thema === t.id)) {
       out += `\n[${a.id}] ${a.titel} — Quelle: ${QUELLE[a.quelle]}${a.typ === "korrektur" ? " — KORREKTURHINWEIS" : ""}${a.typ === "sa" ? " — WICHTIG FÜR DIE SA" : ""}\n${a.text}\n`;
     }

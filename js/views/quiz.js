@@ -106,8 +106,9 @@ ${balken(pos / liste.length)}<small>${pos + 1} / ${liste.length}</small></header
 <div class="ergebnis-kopf"><div class="note-gross">${Math.round(quote * 100)} %</div>
 <div><h2 style="margin:0">${titel} beendet</h2><p class="klein" style="margin:0">${zahl(punkte, punkte % 1 ? 1 : 0)} von ${max} Punkten · ${protokoll.length - falsch.length} von ${protokoll.length} Fragen ganz richtig</p></div></div>
 <hr class="trenner">
-${falsch.length ? `<h3>Nochmal anschauen</h3><ul>${falsch.map((p) => `<li>${p.f.frage}</li>`).join("")}</ul><p class="klein">Diese Fragen findest du jetzt unter „Meine Schwächen“.</p>` : "<p>Alles richtig – sehr stark!</p>"}
-<div class="aktionen"><a class="btn sekundaer" href="#/schwaechen">Meine Schwächen</a><button class="btn" id="neu" type="button">Neues Quiz</button></div></div>`;
+${falsch.length ? `<h3>Nochmal anschauen</h3><ul>${falsch.map((p) => `<li>${p.f.frage} <a href="#/lernen/${p.f.thema}">Im Lernstoff nachlesen</a></li>`).join("")}</ul><p class="klein">Diese Fragen findest du jetzt unter „Meine Schwächen“.</p>` : "<p>Alles richtig – sehr stark!</p>"}
+<div class="aktionen"><a class="btn sekundaer" href="#/schwaechen">Meine Schwächen</a>${falsch.length ? '<button class="btn" id="nochmal" type="button">Fehler nochmal üben</button>' : ""}<button class="btn sekundaer" id="neu" type="button">${titel === "SA-Fälle" ? "Zu den Kontrollfragen" : "Neues Quiz"}</button></div></div>`;
+    if (falsch.length) main.querySelector("#nochmal").onclick = () => quizSitzung(main, falsch.map(p => p.f), {titel, zurueck});
     main.querySelector("#neu").onclick = zurueck;
     if (quote >= 0.9 && protokoll.length >= 5) toast("Ausgezeichnet!");
   }
@@ -115,7 +116,12 @@ ${falsch.length ? `<h3>Nochmal anschauen</h3><ul>${falsch.map((p) => `<li>${p.f.
   zeigen();
 }
 
+import { faelle } from "../data/kontrolle.js";
+
 export function render(main, [thema]) {
+  if (thema === "faelle") return quizSitzung(main, faelle, {
+    titel:"SA-Fälle", zurueck: () => { location.hash = "#/lernen/kontrolle"; }
+  });
   if (thema && themaById[thema]) auswahl.themen = [thema];
   start(main);
 }

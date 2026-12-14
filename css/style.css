@@ -309,10 +309,10 @@ select:focus, .eingabe:focus, .luecke:focus { border-color: var(--primaer); outl
 
 /* ---------- Karteikarten ---------- */
 .karten-buehne { perspective: 1400px; max-width: 680px; margin: 0 auto; }
-.lernkarte { position: relative; width: 100%; min-height: 300px; cursor: pointer; transform-style: preserve-3d; transition: transform .5s cubic-bezier(.2, .8, .2, 1); border: 0; padding: 0; background: none; font: inherit; color: inherit; text-align: left; display: block; }
+.lernkarte { position: relative; width: 100%; min-height: 300px; cursor: pointer; transform-style: preserve-3d; transition: transform .5s cubic-bezier(.2, .8, .2, 1); border: 0; padding: 0; background: none; font: inherit; color: inherit; text-align: left; display: grid; }
 .lernkarte.gedreht { transform: rotateY(180deg); }
 .kseite {
-  position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 20px; padding: 1.6rem;
+  position: relative; grid-area: 1 / 1; min-width: 0; overflow-wrap: anywhere; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 20px; padding: 3.5rem 1.4rem 3rem;
   display: flex; flex-direction: column; justify-content: center; gap: .8rem; background: var(--flaeche); border: 1px solid var(--rand); box-shadow: var(--schatten-hoch);
 }
 .kseite.hinten { transform: rotateY(180deg); background: linear-gradient(160deg, var(--flaeche), var(--flaeche-2)); }
@@ -629,3 +629,12 @@ select:focus, .eingabe:focus, .luecke:focus { border-color: var(--primaer); outl
 .nach-oben:active { transform: scale(.94); }
 @media (max-width: 860px) { .nach-oben { right: .9rem; bottom: calc(80px + env(safe-area-inset-bottom)); } }
 @media print { .nach-oben { display: none !important; } }
+
+.sa-gruppe {margin-block: 1rem}
+.sa-frage + .sa-frage {border-top: 1px solid var(--rand)}
+.sa-frage summary {padding-block: .9rem; cursor: pointer; font-weight: 600; line-height: 1.5}
+.sa-frage[open] {padding-bottom: 1rem}
+.sa-frage p {max-width: 70ch; line-height: 1.7}
+
+.direkt-ueben { display: grid; align-content: center; gap: .75rem; min-width: 0; }
+.direkt-ueben h2 { margin: 0; }

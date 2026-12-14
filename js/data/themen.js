@@ -36,8 +36,8 @@ export const themen = [
 <p>① + ② → die Bank verdient an der <strong>Zinsdifferenz</strong>.<br>③ + ④ → <strong>gebührenfinanziert</strong>.</p>`
       },
       {
-        typ: "korrektur", quelle: "e", titel: "Achtung Schreibfehler in der Mitschrift",
-        html: `<p>In der Mitschrift steht „Aktiengeschäft“. Richtig heißt es <strong>Aktivgeschäft</strong> – es ist das Gegenstück zum <strong>Passiv</strong>geschäft (Aktiv- und Passivseite der Bilanz). Mit Aktien hat es nichts zu tun.</p>`
+        typ: "merksatz", quelle: "e", titel: "Wer schuldet wem Geld?",
+        html: `<p><strong>Aktivgeschäft</strong> · Die Bank vergibt einen Kredit. Der Kunde schuldet der Bank Geld. Die Bank hat eine Forderung.</p><p><strong>Passivgeschäft</strong> · Eine Kundin legt Geld auf ein Sparbuch. Die Bank schuldet ihr das Guthaben. Die Bank hat eine Verbindlichkeit.</p>`
       },
       {
         typ: "beispiel", quelle: "u", titel: "Bilanz der Bank (Tafelbild)",
@@ -49,7 +49,7 @@ export const themen = [
         html: `<ul>
 <li>Vergibt die Bank einen <strong>Kredit</strong>, bekommt sie das Geld später zurück → <strong>Forderung</strong> → steht auf der <strong>Aktivseite</strong> → darum „Aktivgeschäft“.</li>
 <li>Legt ein Kunde Geld bei der Bank an (<strong>Einlage</strong>), schuldet die Bank ihm dieses Geld → <strong>Verbindlichkeit</strong> → steht auf der <strong>Passivseite</strong> → darum „Passivgeschäft“.</li>
-<li>Für Kredite verlangt die Bank <strong>höhere Zinsen</strong>, als sie für Einlagen zahlt. Der Unterschied ist die <strong>Zinsdifferenz</strong> – ihr Gewinn aus ① und ②.</li>
+<li>Für Kredite verlangt die Bank <strong>höhere Zinsen</strong>, als sie für Einlagen zahlt. Der Unterschied ist die <strong>Zinsdifferenz</strong> oder Zinsspanne. Beispiel: 5 % Kreditzins minus 2 % Einlagenzins ergeben 3 Prozentpunkte. Für den Gewinn zählen auch Kosten und Kreditausfälle.</li>
 </ul>`
       },
       {
@@ -63,7 +63,7 @@ export const themen = [
           ["Flexibilität", "Wie schnell und ohne Nachteil komme ich wieder an mein Geld?"],
           ["Anonymität", "Wie viel muss ich über mich preisgeben?"]
         ],
-        hinweis: "Die Erklärungen rechts sind einfache Erklärungen zu den Begriffen aus der Mitschrift."
+
       },
       {
         typ: "merksatz", quelle: "u", titel: "Einlagensicherung",
@@ -71,8 +71,8 @@ export const themen = [
       },
       {
         typ: "text", quelle: "b", titel: "Was ist gesichert – und was nicht? (Buch S. 22)",
-        html: `<p>Gesichert sind <strong>Spareinlagen</strong> (Konto, Sparbücher, Termineinlagen …) bis 100.000 € pro Person (bzw. Unternehmen) und Bank – auch wenn die Bank in Konkurs geht. <strong>Nicht gesichert sind Wertpapiere</strong> (Aktien, Anleihen, Fonds): Fällt ihr Kurs, ist das Geld verloren, denn ein Kursverlust fällt nicht unter die Einlagensicherung.</p>
-<p class="klein">Der Fachbegriff heißt <strong>Einlagensicherung</strong> (in der Mitschrift: „Einlagenversicherung“).</p>`
+        html: `<p>Gesichert sind <strong>Spareinlagen</strong> (Konto, Sparbücher, Termineinlagen …) bis 100.000 € pro Person (bzw. Unternehmen) und Bank – auch wenn die Bank in Konkurs geht. Kursverluste bei Wertpapieren wie Aktien, Anleihen oder Fonds fallen nicht unter die Einlagensicherung.</p>
+<p class="klein">Beispiel für die reguläre Grenze: 60.000 € am Konto und 50.000 € am Sparbuch bei derselben Bank ergeben zusammen 110.000 €. Davon sind grundsätzlich 100.000 € gesichert.</p>`
       },
       {
         typ: "sa", quelle: "e", titel: "Wichtig für die SA",
@@ -126,11 +126,11 @@ export const themen = [
         items: [
           ["Sparbuch", "Für alle; Geld bei der Bank sparen (aufbewahren), möglicherweise Zinsen (+)."],
           ["Sparkarte", "Ermöglicht dir, auf dein Sparkonto zuzugreifen; Karte zum Ein- und Auszahlen."],
-          ["Bausparen", "Geld auf einen Bausparer geben, mind. 6 Jahre ohne abheben → (+) Zinsen von Staat & Bank (z. B. 100 €/Monat oder 1× alles)."],
+          ["Bausparen", "Geld auf einen Bausparer geben, üblicherweise sechs Jahre sparen. Die Bausparkasse zahlt Zinsen, der Staat kann eine Prämie gewähren (z. B. 100 €/Monat oder 1× alles)."],
           ["Kapitalsparen", "📗 Buch S. 22: Sparbuch mit Bindungsdauer als Sonderform – man zahlt einen Betrag auf einmal ein (Einmalerlag). Höhere Verzinsung, Bindungsdauer z. B. 6, 12, 24, 36 Monate; bei frühzeitiger Behebung Vorschusszinsen.", "b"],
           ["Vermögensverwaltung (private banking) / Wertpapiere", "Persönliche Beratung. Vermögensverwaltung: Fachleute kümmern sich um das angelegte Geld und entscheiden (wie vereinbart), wie investiert wird. Wertpapiere → Anlagen wie Aktien/Anleihen (Wert kann steigen ↑ oder fallen ↓)."]
         ],
-        hinweis: "In der Mitschrift war „Kapitalsparen“ leer – die Erklärung stammt aus dem Buch."
+
       },
       {
         typ: "text", quelle: "b", titel: "Bausparen genauer (Buch S. 22)",
@@ -146,9 +146,9 @@ export const themen = [
           ["Privat- oder Konsumkredit", "Geld von der Bank leihen für private Dinge, in Raten zurückzahlen (+ Zinsen) → z. B. Waschmaschine."],
           ["Wohn- oder Hypothekarkredit", "Langfristiges Leihen von Geld für Kauf/Bau eines Hauses → das Haus ist die Sicherheit für die Bank."],
           ["Bauspardarlehen", "📗 Buch S. 22/24: günstiges Darlehen der Bausparkassen für Wohnzwecke (z. B. Kauf oder Neubau), auch für Weiterbildung oder Pflege. Bis 180.000 € pro Person; Voraussetzungen: Mindestansparzeit, mind. 20 % Eigenmittel.", "b"],
-          ["Leasing", "Nutzung gegen Gebühr (monatlich), man ist kein Eigentümer; was am Ende passiert, hängt vom Vertrag ab → z. B. Auto um 300 € pro Monat, Vollkasko ist Pflicht."]
+          ["Leasing", "Nutzung gegen Gebühr (monatlich), man ist kein Eigentümer; was am Ende passiert, hängt vom Vertrag ab → z. B. Auto um 300 € pro Monat, der Vertrag kann Vollkasko verlangen."]
         ],
-        hinweis: "In der Mitschrift war „Bauspardarlehen“ leer – die Erklärung stammt aus dem Buch."
+
       },
       {
         typ: "text", quelle: "b", titel: "Hypothekarkredit genauer (Buch S. 24)",
@@ -206,7 +206,7 @@ export const themen = [
           ["Zahlungssysteme & E-Payment-Verfahren", "📗 Buch S. 18: z. B. Bankomatkassen oder E-Payment-Systeme, damit Kunden bargeldlos bezahlen können.", "b"],
           ["Einzahlung in Tag-/Nachttresor", "Die Firma kann Bareinnahmen bei der Bank einzahlen, auch wenn diese geschlossen hat."]
         ],
-        hinweis: "Zu „Zahlungssysteme & E-Payment“ stand in der Mitschrift keine Erklärung."
+
       },
       {
         typ: "begriffe", quelle: "u", titel: "Geldanlage",
@@ -215,7 +215,7 @@ export const themen = [
           ["Betriebliche Vorsorgeprodukte", "📗 Buch S. 18: Unternehmen sparen Geld z. B. für Betriebspensionen (Pensionen für ihre Mitarbeiter). Das Buch erklärt den Begriff nicht genauer.", "b"],
           ["Vermögensverwaltung (z. B. Stiftungen)", "Die Bank verwaltet das Vermögen der Firma und legt es nach vereinbarten Zielen an."]
         ],
-        hinweis: "„Betriebliche Vorsorgeprodukte“ war in der Mitschrift leer."
+
       },
       {
         typ: "begriffe", quelle: "u", titel: "Finanzierung",
@@ -226,7 +226,9 @@ export const themen = [
           ["Fremdwährungskredit", "Die Firma nimmt einen Kredit in einer anderen Währung auf."],
           ["Exportfinanzierung", "Die Bank hilft der Firma, ihre Verkäufe ins Ausland zu finanzieren."],
           ["Factoring", "Die Firma verkauft offene Kundenrechnungen an einen Anbieter und erhält schneller Geld."],
-          ["Emission von Unternehmensanleihen", "Die Firma leiht sich Geld von Anlegern und zahlt es später mit Zinsen zurück."]
+          ["Emission von Unternehmensanleihen", "Die Firma leiht sich Geld von Anlegern und zahlt es später mit Zinsen zurück."],
+          ["Leasing im Betrieb", "Beispiel zur Übersicht auf Buch S. 18: Eine Bäckerei nutzt einen Lieferwagen gegen monatliche Raten. Eigentümer bleibt während der Laufzeit der Leasinggeber. Was danach passiert, regelt der Vertrag.", "b"],
+          ["Aktienemission und Börsengang", "Erklärung zur Übersicht auf Buch S. 18: Gibt eine AG neue Aktien aus, erhält sie Eigenkapital. Käufer erwerben Anteile am Unternehmen. Bei einer Anleihe geben Anleger der Firma dagegen einen Kredit. Ein Börsengang ist die erstmalige Einführung der Aktien an der Börse. Eine AG kann auch später neue Aktien ausgeben.", "b"]
         ]
       },
       {
@@ -249,15 +251,15 @@ export const themen = [
 <p><strong>Garantie:</strong> Verkäufer (VK) liefert das Produkt an den Einkäufer/Käufer (EK), der EK zahlt Geld. Die Bank sichert eine Seite ab und <strong>bekommt dafür eine Provision</strong>.</p>
 <div class="garantien">
 <div class="garantie-box"><strong>Zahlungsgarantie</strong>
-<svg viewBox="0 0 220 90" role="img" aria-label="Zahlungsgarantie: Die Bank garantiert dem Verkäufer, dass der Käufer zahlt"><text x="20" y="80">VK</text><text x="180" y="80">EK</text><text x="95" y="18">Bank</text>
+<svg viewBox="0 0 220 90" role="img" aria-label="Zahlungsgarantie: Die Bank sichert den Verkäufer bei Zahlungsausfall ab"><text x="20" y="80">VK</text><text x="180" y="80">EK</text><text x="95" y="18">Bank</text>
 <line x1="45" y1="72" x2="170" y2="72" class="pfeil"/><text x="85" y="66" class="mini">Produkt →</text>
 <line x1="110" y1="24" x2="35" y2="62" class="pfeil-b"/><text x="20" y="42" class="mini">Geld</text></svg>
-<span>Die Bank garantiert dem <strong>Verkäufer</strong>, dass er sein Geld bekommt.</span></div>
+<span>Zahlt der Käufer nicht, kann der <strong>Verkäufer</strong> unter den Garantiebedingungen Geld von der Bank verlangen.</span></div>
 <div class="garantie-box"><strong>Liefergarantie</strong>
-<svg viewBox="0 0 220 90" role="img" aria-label="Liefergarantie: Die Bank garantiert dem Käufer, dass der Verkäufer liefert"><text x="20" y="80">VK</text><text x="180" y="80">EK</text><text x="95" y="18">Bank</text>
+<svg viewBox="0 0 220 90" role="img" aria-label="Liefergarantie: Die Bank sichert den Käufer bei ausbleibender Lieferung finanziell ab"><text x="20" y="80">VK</text><text x="180" y="80">EK</text><text x="95" y="18">Bank</text>
 <line x1="45" y1="72" x2="170" y2="72" class="pfeil"/><text x="85" y="66" class="mini">← Geld</text>
 <line x1="120" y1="24" x2="185" y2="62" class="pfeil-b"/><text x="160" y="42" class="mini">Lieferung</text></svg>
-<span>Die Bank garantiert dem <strong>Käufer</strong>, dass geliefert wird.</span></div>
+<span>Bleibt die Lieferung aus, kann der <strong>Käufer</strong> unter den Garantiebedingungen Geld von der Bank verlangen. Die Bank liefert die Ware nicht selbst.</span></div>
 </div>`
       },
       {
@@ -282,7 +284,7 @@ export const themen = [
     titel: "Kredit & Kreditprozess",
     kurz: "In 5 Schritten zum besten Kredit – mit Tipps, Verbraucherschutz und Rechenschema.",
     farbe: "tuerkis",
-    datum: "Mitschrift ohne Datum",
+    datum: "",
     bloecke: [
       {
         typ: "text", quelle: "u", titel: "Was ist der „beste“ Kredit?",
@@ -314,11 +316,11 @@ export const themen = [
       },
       {
         typ: "beispiel", quelle: "u", titel: "Kreditrate (Beispiel aus dem Unterricht)",
-        html: `<p>110.000 € auf 15 Jahre → ca. <strong>610 € pro Monat</strong></p>`
+        html: `<p>Du leihst dir 110.000 € für 15 Jahre. Wie viel zahlst du monatlich zurück, wenn du Zinsen und Gebühren außer Acht lässt?</p>`
       },
       {
-        typ: "korrektur", quelle: "e", titel: "Wichtig zu dieser Rechnung",
-        html: `<p>15 Jahre = 180 Monate. 110.000 € ÷ 180 = <strong>611,11 €</strong>. Das ist die Rate <strong>ohne Zinsen</strong> – nur die reine Rückzahlung. Bei einem echten Kredit kommen Zinsen und Gebühren dazu, die tatsächliche Rate ist also <strong>höher</strong>. Wie hoch, hängt vom Zinssatz ab (das haben wir im Unterricht nicht berechnet).</p>`
+        typ: "merksatz", quelle: "e", titel: "Monatsrate ohne Zinsen",
+        html: `<p>15 × 12 = 180 Monate. Teile den Kreditbetrag durch die Anzahl der Monate.</p><p>110.000 € ÷ 180 ≈ <strong>611,11 € pro Monat</strong>. Das ist die reine Tilgung. Zinsen und Gebühren erhöhen die Gesamtkosten.</p>`
       },
       {
         typ: "liste", quelle: "u", titel: "Tipps zu Schritt ③ „Angebote einholen“",
@@ -329,7 +331,7 @@ export const themen = [
 <li>Immer <strong>mehrere Kreditangebote</strong> einholen</li>
 <li>Über <strong>Verbraucherschutzregeln</strong> genau Bescheid wissen:
   <ul><li>einheitliche Angaben sind Pflicht (z. B. Gesamtkosten, Effektivzinssatz …) – der <strong>Effektivzinssatz enthält alle Kosten → Vergleich!</strong></li>
-  <li><strong>Rücktrittsrecht = 14 Tage</strong></li>
+  <li><strong>Rücktritt bei gewöhnlichen Konsumkrediten = 14 Tage</strong></li>
   <li>alle Details müssen vorab <strong>schriftlich</strong> vorliegen</li></ul></li>
 <li><strong>Verhandlungsspielraum</strong> kennen & nutzen:
   <ul><li>Auftreten & Vorbereitung</li><li>Bedarf ganz klar beschreiben</li><li>Nebenkosten abfragen (z. B. Gebühren)</li><li>Optionen kennen</li></ul></li>
@@ -371,18 +373,18 @@ export const themen = [
       },
       {
         typ: "text", quelle: "u", titel: "Beispiel Hypo Vorarlberg (laut Unterricht, mündlich)",
-        html: `<p>Im Unterricht wurde die Hypo Vorarlberg als Beispiel genannt: Die Bank hat <strong>René Benko</strong> große Summen geliehen – das war ein großer Fehler, und laut Unterricht musste der <strong>Staat einsteigen, um sie zu retten</strong>.</p>
-<p class="klein">Diese Punkte stammen aus dem mündlichen Vortrag (nicht aus dem Buch – das Buch behandelt diese Fälle nicht).</p>`
+        html: `<p>Am Beispiel der Hypo Vorarlberg und der Kredite im Umfeld von René Benko lässt sich das <strong>Ausfallrisiko</strong> erklären. Kann ein großer Kreditnehmer nicht zurückzahlen, kann die Bank viel Geld verlieren.</p>
+<p class="klein">Überlege, warum ein Ausfall besonders schwer wiegt, wenn ein großer Teil der Kredite an wenige Unternehmen geht.</p>`
       },
       {
         typ: "text", quelle: "e", titel: "Die anderen zwei Beispiele (Ergänzung)",
         html: `<ul><li><strong>BAWAG:</strong> gehörte früher dem Österreichischen Gewerkschaftsbund (ÖGB); nach einem großen Skandal 2006 brauchte sie eine Haftung des Staates.</li>
 <li><strong>Hypo Alpe Adria:</strong> Kärntner Landesbank; das Land Kärnten haftete für sehr hohe Summen. 2009 wurde sie vom Staat übernommen (verstaatlicht).</li></ul>
-<p class="klein">Diese Ergänzung ist Allgemeinwissen und steht nicht in eurer Mitschrift oder im Buch. Für die SA zählen vor allem die Namen und die Aussage „Too big to fail“.</p>`
+<p class="klein">Vergleiche die Formen staatlicher Unterstützung. Bei einer Haftung steht der Staat für bestimmte Verpflichtungen ein. Bei einer Verstaatlichung übernimmt er Eigentum.</p>`
       },
       {
         typ: "text", quelle: "e", titel: "„Too big to fail“ einfach erklärt",
-        html: `<p>Wörtlich: „zu groß, um zu scheitern“. Eine Bank ist so groß und mit so vielen Firmen, Sparern und anderen Banken verbunden, dass ihre Pleite eine Kettenreaktion auslösen würde. Deshalb rettet der Staat sie lieber mit Steuergeld.</p>`
+        html: `<p>Wörtlich: „zu groß, um zu scheitern“. Eine Bank ist so groß und mit so vielen Firmen, Sparern und anderen Banken verbunden, dass ihre Pleite eine Kettenreaktion auslösen würde. Das kann den Staat zum Eingreifen bewegen. Eine Rettung ist nicht garantiert.</p>`
       },
       {
         typ: "sa", quelle: "e", titel: "Wichtig für die SA",
@@ -401,7 +403,7 @@ export const themen = [
     bloecke: [
       {
         typ: "merksatz", quelle: "u", titel: "Formel aus dem Unterricht",
-        html: `<p class="formel">Gefahr + Eintrittswahrscheinlichkeit = Risiko</p>`
+        html: `<p class="formel">Gefahr + Eintrittswahrscheinlichkeit = Risiko</p><p>Das Pluszeichen ist eine Merkhilfe. Frage dich beim Einstufen, wie wahrscheinlich der Schaden ist und wie groß er wäre. Ein kurzer Schauer und ein Unwetter haben bei einer Wanderung unterschiedliche Folgen.</p>`
       },
       {
         typ: "text", quelle: "e", titel: "Was heißt das?",
@@ -428,7 +430,7 @@ export const themen = [
           ["3. Risiko absichern", "Abschluss einer Versicherung. Nicht alle Gefahren können vermieden oder vermindert werden; die Versicherung begrenzt manche Folgen. Beispiel: Die Krankenversicherung zahlt die Spitalskosten nach einem Unfall."],
           ["4. Risiko selbst tragen", "Risiken, die man nicht vermeiden, vermindern oder absichern kann, muss man selbst tragen. Ziel ist nicht, Risiken ganz auszuschalten, sondern kontrolliert damit umzugehen."]
         ],
-        hinweis: "Im Unterricht hieß die 4. Strategie „Ertragen“, im Buch „Risiko selbst tragen“ – gemeint ist dasselbe. Die kleinen Beispiele neben den Strategien in der Mitschrift waren unleserlich, deshalb stehen hier die Beispiele aus dem Buch."
+        hinweis: "Ertragen bedeutet, das Risiko selbst zu tragen. Beispiel: Du gehst trotz möglichem Nieselregen los und nimmst in Kauf, nass zu werden."
       },
       {
         typ: "sa", quelle: "e", titel: "Wichtig für die SA",
@@ -469,8 +471,8 @@ export const themen = [
         html: `<table class="vergleich"><thead><tr><th>Personenversicherung</th><th>Sachversicherung</th><th>Vermögensversicherung</th></tr></thead><tbody><tr>
 <td>private Krankenversicherung<br>Pensionsversicherung</td>
 <td>Feuerversicherung<br>Fahrradversicherung<br>Handyversicherung<br>Vollkaskoversicherung</td>
-<td>Rechtsschutzversicherung<br>Kfz-(Haftpflicht-)Versicherung<br>Stornoversicherung<br>Kreditrestschuldversicherung<br>Betriebsunterbrechungsversicherung<br>Haftpflichtversicherung</td></tr></tbody></table>
-<p class="klein">In der Mitschrift steht als Überschrift „Individualverfahren“ – gemeint sind die <strong>Individualversicherungen</strong>. Ein Eintrag in der Vermögens-Spalte ist schwer lesbar („Kreditrechtschutz…“); wir lesen ihn als <strong>Kreditrestschuldversicherung</strong> (zahlt die Kreditraten weiter, wenn man es selbst nicht mehr kann).</p>`
+<td>Rechtsschutzversicherung<br>Kfz-(Haftpflicht-)Versicherung<br>Stornoversicherung<br>Betriebsunterbrechungsversicherung<br>Haftpflichtversicherung</td></tr></tbody></table>
+<p class="klein">Frage dich, was geschützt wird. Eine private Krankenversicherung betrifft die Person, eine Fahrradversicherung eine Sache und eine Haftpflichtversicherung das Vermögen.</p>`
       },
       {
         typ: "text", quelle: "e", titel: "So erkennst du die Gruppe",
@@ -510,7 +512,7 @@ export const themen = [
         typ: "text", quelle: "b", titel: "Ergänzung aus dem Buch (S. 70)",
         html: `<ul><li>Der Versicherungsschutz beginnt, nachdem die Prämie einbezahlt wurde. Ausnahme z. B. bei der Kfz-Haftpflicht: <strong>vorläufige Deckung</strong>.</li>
 <li>Verträge mit einer Laufzeit von mehr als drei Jahren können Konsumenten bereits zum Ablauf des dritten Jahres und danach jährlich kündigen.</li>
-<li>Die Kündigung muss schriftlich (Einschreiben) spätestens einen Monat vor Ablauf des Versicherungsjahres beim Versicherungsunternehmen einlangen – das passt zur Mitschrift.</li></ul>`
+<li>Im Buchbeispiel muss die Kündigung schriftlich (Einschreiben) spätestens einen Monat vor Ablauf des Versicherungsjahres beim Versicherungsunternehmen einlangen. Die tatsächliche Frist hängt von Vertrag und Versicherungsart ab.</li></ul>`
       },
       {
         typ: "text", quelle: "u", titel: "Gastvortrag (23.11.): Versicherungsexperte der Wiener Städtischen",
@@ -528,7 +530,7 @@ export const themen = [
       {
         typ: "fehler", quelle: "e", titel: "Typische Fehler",
         html: `<ul><li>Unter- und Überversicherung verwechseln: <strong>Unter</strong> = zu <strong>wenig</strong> versichert → nur anteiliger Ersatz.</li>
-<li>Glauben, dass Nicht-Zahlen eine Kündigung ist – <strong>nein</strong>, kündigen muss man schriftlich.</li>
+<li>Die Prämie nicht zu zahlen ersetzt keine Kündigung. Prüfe Frist und Form im Vertrag.</li>
 <li>Bei Doppelversicherung glauben, man bekommt doppelt Geld – ersetzt werden höchstens 100 %.</li></ul>`
       },
       {
@@ -565,7 +567,7 @@ export const themen = [
         typ: "begriffe", quelle: "u", titel: "4 Arten der Investition (mit Busbeispiel)",
         items: [
           ["① Erstinvestition", "Busunternehmen: der erste Reisebus. 📗 Buch: Anlagevermögen wird erstmals gekauft."],
-          ["② Ersatzinvestition", "Mitschrift: „noch einen Bus, falls kaputt“. 📗 Buch: Im bestehenden Unternehmen wird Anlagevermögen ausgetauscht – der alte (kaputte) Bus wird durch einen neuen ersetzt."],
+          ["② Ersatzinvestition", "Ein Busunternehmen ersetzt einen kaputten Bus durch einen neuen. Die Anzahl der Busse bleibt gleich."],
           ["③ Erweiterungsinvestition", "2 Busse für gleichzeitig. 📗 Buch: Investition, um die vorhandenen Kapazitäten zu erhöhen."],
           ["④ Rationalisierungsinvestition", "Effizienter: 2 kleine → 1 große, z. B. Doppeldeckerbus. 📗 Buch: Arbeitskräfte oder andere Kostenfaktoren werden eingespart."]
         ],
@@ -626,9 +628,9 @@ export const themen = [
 <p>Ergebnis: Kosten, Rentabilität und Amortisation sprechen für <strong>Toni</strong>, der Gewinnvergleich für <strong>Mario</strong>. Unterschiedliche Verfahren können also zu unterschiedlichen Ergebnissen führen.</p>`
       },
       {
-        typ: "korrektur", quelle: "e", titel: "Zwei Druckfehler im Buch (nachgerechnet)",
-        html: `<ul><li>Kosten pro Stück bei Mario: Im Buch steht 9,17 €. Richtig: 485.542 ÷ 50.000 = <strong>9,71 €</strong>.</li>
-<li>Amortisation Toni: Im Buch steht „100.000 − 0“ im Zähler. Richtig ist <strong>250.000 − 0</strong> – das Ergebnis 6,71 Jahre stimmt.</li></ul>`
+        typ: "beispiel", quelle: "e", titel: "Stückkosten und Amortisation nachrechnen",
+        html: `<ul><li><strong>Mario</strong> · Gesamtkosten durch Stückzahl teilen. 485.542 € ÷ 50.000 ≈ <strong>9,71 € pro Stück</strong>.</li>
+<li><strong>Toni</strong> · Anschaffungswert abzüglich Restwert durch den jährlichen Rückfluss teilen. (250.000 € − 0 €) ÷ (12.250 € + 25.000 €) ≈ <strong>6,71 Jahre</strong>.</li></ul>`
       },
       {
         typ: "text", quelle: "b", titel: "Grenzen der statischen Verfahren (Buch S. 81)",
@@ -657,7 +659,7 @@ export const themen = [
 <tr class="summe"><th>Summe</th><td>100 %</td><td>1,9 → Platz 2</td><td>–</td><td><strong>1,1 → Platz 1</strong></td></tr>
 </tbody></table>
 <p>Im <strong>Schulnotensystem</strong> gewinnt die <strong>niedrigste</strong> Summe → <strong>Sepp</strong>.</p>
-<p class="klein">Franz (158 cm) ist in der Mitschrift durchgestrichen – vermutlich wegen eines KO-Kriteriums; der genaue Grund ist nicht notiert.</p>`
+<p class="klein">Franz wird im Beispiel nicht bewertet. Prüfe vor dem Rechnen die KO-Kriterien. Wer eine zwingende Voraussetzung nicht erfüllt, scheidet vor dem Punktevergleich aus.</p>`
       },
       {
         typ: "text", quelle: "u", titel: "Warum bekommt Sepp mit 1.500 € die bessere Note?",
@@ -680,5 +682,17 @@ export const themen = [
     ]
   }
 ];
+
+import { kontrolle, zusatz } from "./kontrolle.js";
+
+for (const [id, quelle, titel, text] of zusatz) {
+  themen.find(t => t.id === id).bloecke.push({typ:"text", quelle, titel, html:"<p>"+text+"</p>"});
+}
+for (const t of themen) {
+  const fragen = kontrolle.filter(([id]) => id === t.id);
+  t.bloecke.push({typ:"text", quelle:"e", titel:"Kontrollfragen zur SA",
+    html: fragen.map(([,frage,antwort,quelle]) =>
+      `<details class="sa-frage"><summary>${frage}</summary><p>${antwort}</p><small>Grundlage · ${quelle}</small></details>`).join("")});
+}
 
 export const themaById = Object.fromEntries(themen.map((t) => [t.id, t]));

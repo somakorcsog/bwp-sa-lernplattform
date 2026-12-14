@@ -167,8 +167,8 @@ ${f.erklaerung ? `<p class="rm-erklaerung"><b>Warum?</b> ${esc(f.erklaerung)}</p
 
 // Selbsteinschätzung bei offenen Fragen
 export function selbstHTML(f, gewaehlt) {
-  const opt = [[1, "Hatte ich vollständig"], [0.5, "Teilweise"], [0, "Hatte ich nicht"]];
-  return `<div class="selbst" data-id="${f.id}"><p class="hilfe">Wie gut war deine Antwort im Vergleich zur Musterlösung?</p>
+  const opt = Array.from({length: f.punkte + 1}, (_, i) => [(f.punkte - i) / f.punkte, (f.punkte - i) + " P."]);
+  return `<div class="selbst" data-id="${f.id}"><p class="hilfe">Vergleiche mit der Musterlösung. Wie viele von ${f.punkte} Punkten gibst du dir?</p>
 <div class="selbst-knoepfe">${opt.map(([v, t]) => `<button type="button" class="btn ${gewaehlt === v ? "aktiv" : "sekundaer"}" data-selbst="${v}">${t}</button>`).join("")}</div></div>`;
 }
 

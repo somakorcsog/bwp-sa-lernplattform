@@ -30,7 +30,7 @@ const roh = [
   ["p9", "privat", "Was versteht man unter Geldanlage?", "Du sparst/investierst Geld, damit es sicher aufbewahrt wird oder mehr wird.", "u"],
   ["p10", "privat", "Was ist ein Sparbuch?", "Für alle; Geld bei der Bank sparen (aufbewahren), möglicherweise Zinsen.", "u"],
   ["p11", "privat", "Was ist eine Sparkarte?", "Ermöglicht den Zugriff auf das Sparkonto; Karte zum Ein- und Auszahlen.", "u"],
-  ["p12", "privat", "Was ist Bausparen?", "Geld auf einen Bausparer geben, mind. 6 Jahre ohne abheben → Zinsen von Staat & Bank (z. B. 100 €/Monat oder 1× alles).", "u"],
+  ["p12", "privat", "Was ist Bausparen?", "Geld auf einen Bausparer geben, üblicherweise sechs Jahre sparen. Zinsen kommen von der Bausparkasse, eine mögliche Prämie vom Staat (z. B. 100 €/Monat oder 1× alles).", "u"],
   ["p13", "privat", "Bis zu welchem Betrag gibt es beim Bausparen die staatliche Prämie?", "Bis zu einer Einzahlung von 1.200 € jährlich (Buch S. 22).", "b"],
   ["p14", "privat", "Was ist Kapitalsparen?", "Sonderform des Sparbuchs mit Bindungsdauer: Betrag wird auf einmal eingezahlt (Einmalerlag); höhere Zinsen (Buch S. 22).", "b"],
   ["p15", "privat", "Was ist Vermögensverwaltung (private banking)?", "Persönliche Beratung: Fachleute kümmern sich um das angelegte Geld und entscheiden (wie vereinbart), wie investiert wird.", "u"],
@@ -40,7 +40,7 @@ const roh = [
   ["p19", "privat", "Was ist ein Privat- oder Konsumkredit?", "Geld von der Bank für private Dinge leihen, in Raten zurückzahlen (+ Zinsen), z. B. Waschmaschine.", "u"],
   ["p20", "privat", "Was ist ein Wohn- oder Hypothekarkredit?", "Langfristiges Leihen von Geld für Kauf/Bau eines Hauses; das Haus ist die Sicherheit für die Bank.", "u"],
   ["p21", "privat", "Was ist ein Bauspardarlehen?", "Günstiges Darlehen der Bausparkasse für Wohnzwecke (auch Weiterbildung, Pflege); bis 180.000 € pro Person, mind. 20 % Eigenmittel (Buch S. 22/24).", "b"],
-  ["p22", "privat", "Was ist Leasing?", "Nutzung gegen monatliche Gebühr; man ist kein Eigentümer; das Ende hängt vom Vertrag ab (z. B. Auto 300 €/Monat, Vollkasko Pflicht).", "u"],
+  ["p22", "privat", "Was ist Leasing?", "Nutzung gegen monatliche Gebühr; man ist kein Eigentümer; das Ende hängt vom Vertrag ab (z. B. Auto 300 €/Monat, Vollkasko je nach Vertrag).", "u"],
   ["p23", "privat", "Nenne die 4 sonstigen Dienste für Privatkunden.", "Versicherungen, An- & Verkauf von Fremdwährungen, Schließfach/Safe, Ticketverkauf & Veranstaltungen.", "u"],
   ["p24", "privat", "Was bedeutet An- & Verkauf von Fremdwährungen?", "Bei der Bank Geld umwechseln (z. B. € in Yen) zum geltenden Wechselkurs, manchmal mit Gebühren.", "u"],
   ["p25", "privat", "Was bedeutet das Sternchen (*) bei manchen Bankgeschäften in der Buch-Übersicht?", "Diese Geschäfte werden von Banken nur vermittelt; dafür bekommen sie eine Provision (z. B. Bausparen, Leasing, Versicherungen).", "b"],
@@ -76,19 +76,19 @@ const roh = [
   ["k5", "kredit", "Warum ist eine gute Sicherheit gut für den Kreditnehmer?", "Gute Sicherheit (für die Bank) = billigerer Kredit, z. B. wenn die Eltern mitunterschreiben.", "u"],
   ["k6", "kredit", "Warum sind kurze Laufzeiten günstiger?", "Weil man in Summe weniger Zinsen zahlt – kurze Laufzeit = in Summe billiger.", "u"],
   ["k7", "kredit", "Wofür sollte man Kredite aufnehmen – und wofür nicht?", "Nur für wertbeständige Dinge (Haus ✓), nicht für Urlaub ✗.", "u"],
-  ["k8", "kredit", "Nenne 3 Verbraucherschutzregeln beim Kredit.", "Einheitliche Angaben sind Pflicht (Gesamtkosten, Effektivzinssatz …), Rücktrittsrecht 14 Tage, alle Details müssen vorab schriftlich vorliegen.", "u"],
+  ["k8", "kredit", "Nenne 3 Verbraucherschutzregeln beim Kredit.", "Einheitliche Angaben sind Pflicht (Gesamtkosten, Effektivzinssatz …), bei gewöhnlichen Konsumkrediten 14 Tage Rücktrittsrecht, alle Details müssen vorab schriftlich vorliegen.", "u"],
   ["k9", "kredit", "Wie lange ist das Rücktrittsrecht bei Verbraucherkrediten – und welche Ausnahme nennt das Buch?", "14 Tage; Ausnahme: Hypothekarkredite (Buch S. 28).", "b"],
   ["k10", "kredit", "Wie nutzt man den Verhandlungsspielraum beim Kredit?", "Auftreten & Vorbereitung, Bedarf ganz klar beschreiben, Nebenkosten abfragen (z. B. Gebühren), Optionen kennen.", "u"],
   ["k11", "kredit", "Wie berechnet man den Finanzierungsbedarf?", "Kaufpreis (abzüglich Rabatt) – Eigenmittel = Finanzierungsbedarf (Buch S. 26).", "b"],
   ["k12", "kredit", "Wie kommt man im Haushaltsplan zur maximalen Kreditrate?", "Einnahmen – Ausgaben = frei verfügbares Einkommen; davon ca. 1/3 Sicherheitsreserve abziehen = max. Kreditrate (Buch S. 26).", "b"],
-  ["k13", "kredit", "110.000 € auf 15 Jahre – wie hoch ist die Rate ohne Zinsen?", "110.000 ÷ 180 Monate = 611,11 € (im Unterricht: ca. 610 €). Mit Zinsen ist die echte Rate höher.", "u"],
+  ["k13", "kredit", "110.000 € auf 15 Jahre – wie hoch ist die Rate ohne Zinsen?", "110.000 ÷ 180 Monate = 611,11 €. Mit Zinsen ist die echte Rate höher.", "u"],
 
   // 5 Macht der Banken
   ["m1", "macht", "Nenne die 3 Aussagen zur Macht der Banken.", "1) Banken sind politische Einflussfaktoren. 2) Banken sind extrem mit der Wirtschaft vernetzt (viele Beteiligungen). 3) Banken sind „Too big to fail“.", "u"],
   ["m2", "macht", "Warum sind Banken so stark mit der Wirtschaft vernetzt?", "Weil sie viele Beteiligungen bei Firmen besitzen.", "u"],
   ["m3", "macht", "Was bedeutet „Too big to fail“?", "Der Staat hat Angst, die Bank fallen zu lassen, weil sonst ein wirtschaftlicher Infarkt droht.", "u"],
   ["m4", "macht", "Nenne 3 österreichische Beispiele für „Too big to fail“ aus dem Unterricht.", "Hypo Vorarlberg, BAWAG, Hypo Alpe Adria.", "u"],
-  ["m5", "macht", "Welcher Fall wurde im Unterricht zur Hypo Vorarlberg besprochen?", "Die Bank hat René Benko große Summen geliehen – ein großer Fehler; laut Unterricht musste der Staat einsteigen, um sie zu retten.", "u"],
+  ["m5", "macht", "Welcher Fall wurde im Unterricht zur Hypo Vorarlberg besprochen?", "Kredite im Umfeld von René Benko. Das Beispiel zeigt, wie stark der Ausfall großer Kreditnehmer eine Bank belasten kann.", "u"],
 
   // 6 Risiko
   ["r1", "risiko", "Wie entsteht laut Unterricht ein Risiko?", "Gefahr + Eintrittswahrscheinlichkeit = Risiko.", "u"],
@@ -115,10 +115,10 @@ const roh = [
   ["v12", "versicherung", "Was ist ein Selbstbehalt?", "Schäden unter einem bestimmten Betrag zahlt man selbst.", "u"],
   ["v13", "versicherung", "Was ist Kulanz?", "Eine „nette Lösung“ der Versicherung, obwohl sie nicht nötig wäre (z. B. wegen Treue).", "u"],
   ["v14", "versicherung", "Was ist eine Bündelversicherung?", "Zusammenschluss mehrerer Versicherungen in einem Vertrag → billiger.", "u"],
-  ["v15", "versicherung", "Nenne die 5 rechtlichen Kriterien beim Versicherungsvertrag.", "① ohne Prämie kein Schutz ② Anzeigepflicht ③ Auskunfts- & Mitwirkungspflicht ④ Mitteilungspflicht ⑤ Kündigung schriftlich 1 Monat vor Ablauf des Versicherungsjahres.", "u"],
+  ["v15", "versicherung", "Nenne die 5 rechtlichen Kriterien beim Versicherungsvertrag.", "① ohne Prämie kein Schutz ② Anzeigepflicht ③ Auskunfts- & Mitwirkungspflicht ④ Mitteilungspflicht ⑤ im Unterrichtsbeispiel Kündigung schriftlich 1 Monat vor Ablauf des Versicherungsjahres.", "u"],
   ["v16", "versicherung", "Was umfasst die Anzeigepflicht?", "Änderungen des Risikos melden und jeden Schadensfall sofort & einzeln anzeigen.", "u"],
   ["v17", "versicherung", "Was ist die Mitteilungspflicht?", "Wer 2 Versicherungen für dasselbe Risiko hat, muss das bekanntgeben – ersetzt werden höchstens 100 %.", "u"],
-  ["v18", "versicherung", "Wie und wann kündigt man eine Versicherung?", "Schriftlich (als Beweis), 1 Monat vor Ablauf des Versicherungsjahres. Nicht zahlen ist keine Kündigung!", "u"],
+  ["v18", "versicherung", "Wie kündigt man im Versicherungsbeispiel aus dem Unterricht?", "Schriftlich (als Beweis), 1 Monat vor Ablauf des Versicherungsjahres. Bei anderen Verträgen Frist und Form prüfen. Nicht zahlen ist keine Kündigung!", "u"],
   ["v19", "versicherung", "Wer war beim Gastvortrag am 23.11. – und was war sein Motto?", "Ein Versicherungsexperte der Wiener Städtischen. Motto: „Echt sein, zahlt sich aus!“", "u"],
   ["v20", "versicherung", "Welche Versicherung empfahl der Gastvortragende jungen Leuten?", "Eine Haushaltsversicherung – mit Haftpflicht ist sie günstig.", "u"],
   ["v21", "versicherung", "Was ist laut Gastvortrag bei Versicherungen besonders wichtig?", "Vertrauen – eine gute Versicherung ist eine, der man vertraut.", "u"],
@@ -150,5 +150,10 @@ const roh = [
   ["i23", "investition", "Warum bekam Sepp (1.500 €) beim Kriterium Geld Note 1, Fritz (3.000 €) Note 2?", "Sepp studiert noch und wird später mehr verdienen; Fritz hat nicht studiert, sein Einkommen bleibt eher gleich.", "u"],
   ["i24", "investition", "Welche Faktoren berücksichtigt die Scoring-Methode?", "Qualitative und quantitative Faktoren.", "u"]
 ];
+
+import { kontrolle, zusatz } from "./kontrolle.js";
+kontrolle.forEach(([thema,frage,antwort,quelle],i) =>
+  roh.push(["sa"+(i+1), thema, frage, antwort+" · Grundlage: "+quelle, "e"]));
+roh.push(["sa-sicherheiten","kredit","Welche sechs Formen der Kreditsicherung nennt das Buch?",zusatz[1][3],"b"]);
 
 export const karten = roh.map(([id, thema, frage, antwort, quelle]) => ({ id, thema, frage, antwort, quelle }));

@@ -9,7 +9,7 @@ export const fragen = [
   { id: "q-b1", thema: "banken", typ: "mc", punkte: 1,
     frage: "Wie nennt man das Kreditgeschäft einer Bank?",
     optionen: ["Aktivgeschäft", "Passivgeschäft", "Aktiengeschäft", "Dienstleistungsgeschäft"], richtig: 0,
-    erklaerung: "Kredite sind Forderungen der Bank und stehen auf der Aktivseite → Aktivgeschäft. „Aktiengeschäft“ ist ein häufiger Verwechsler." },
+    erklaerung: "Kredite sind Forderungen der Bank und stehen auf der Aktivseite → Aktivgeschäft. Spareinlagen sind Verbindlichkeiten und stehen auf der Passivseite." },
   { id: "q-b2", thema: "banken", typ: "mc", punkte: 1,
     frage: "Womit verdient eine Bank am Aktiv- und Passivgeschäft?",
     optionen: ["mit der Zinsdifferenz", "mit Kontoführungsgebühren", "mit Provisionen", "mit dem Verkauf von Tickets"], richtig: 0,
@@ -60,8 +60,8 @@ export const fragen = [
     erklaerung: "Leasing = Nutzung gegen Gebühr; man ist kein Eigentümer. Was am Ende passiert, hängt vom Vertrag ab." },
   { id: "q-p6", thema: "privat", typ: "gap", punkte: 2,
     frage: "Ergänze zum Bausparen:",
-    text: "Man gibt Geld auf einen Bausparer und darf es mindestens {0} Jahre nicht abheben. Dafür gibt es Zinsen von {1} und Bank.",
-    luecken: [["6", "sechs"], ["staat", "dem staat"]] },
+    text: "Die übliche Bindungsdauer beim Bausparen beträgt {0} Jahre. Die Zinsen zahlt die Bausparkasse. Die Prämie kommt vom {1}.",
+    luecken: [["6", "sechs"], ["Staat", "dem Staat"]] },
   { id: "q-p7", thema: "privat", typ: "mc", punkte: 1,
     frage: "Welche Sicherheit hat die Bank beim Wohn- oder Hypothekarkredit?",
     optionen: ["das Haus bzw. die Wohnung", "die Bankomatkarte", "das Gehaltskonto", "keine"], richtig: 0,
@@ -130,12 +130,12 @@ export const fragen = [
     erklaerung: "Kredite nur für wertbeständige Dinge aufnehmen (Haus ✓, Urlaub ✗)." },
   { id: "q-k5", thema: "kredit", typ: "gap", punkte: 2,
     frage: "Ergänze zum Verbraucherschutz:",
-    text: "Das Rücktrittsrecht beträgt {0} Tage. Alle Details müssen vorab {1} vorliegen.",
+    text: "Bei einem gewöhnlichen Konsumkredit beträgt die Rücktrittsfrist {0} Tage. Alle Details müssen vorab {1} vorliegen.",
     luecken: [["14", "vierzehn"], ["schriftlich"]] },
   { id: "q-k6", thema: "kredit", typ: "zahl", punkte: 2,
     frage: "Ein Kredit über 110.000 € wird in 15 Jahren in gleichen Monatsraten zurückgezahlt. Wie hoch ist die Monatsrate ohne Zinsen (auf 2 Kommastellen)?",
     richtig: 611.11, toleranz: 0.01, einheit: "€",
-    erklaerung: "15 Jahre × 12 = 180 Monate; 110.000 ÷ 180 = 611,11 €. Im Unterricht wurde auf ca. 610 € gerundet. Mit Zinsen wäre die Rate höher." },
+    erklaerung: "15 Jahre × 12 = 180 Monate; 110.000 ÷ 180 = 611,11 €. Mit Zinsen wäre die Rate höher." },
   { id: "q-k7", thema: "kredit", typ: "mc", punkte: 1,
     frage: "Warum wird ein Kredit billiger, wenn die Eltern mitunterschreiben?",
     optionen: ["Gute Sicherheit für die Bank = billigerer Kredit", "Weil Eltern weniger Zinsen zahlen", "Weil das Rücktrittsrecht länger wird", "Weil die Laufzeit automatisch kürzer wird"], richtig: 0 },
@@ -199,7 +199,7 @@ export const fragen = [
     optionen: ["Überversicherung: höhere Prämie, ersetzt wird höchstens der Wert", "Unterversicherung: nur die Hälfte wird ersetzt", "Bei Totalschaden gibt es 2.000 €", "Das nennt man Bündelversicherung"], richtig: 0 },
   { id: "q-v5", thema: "versicherung", typ: "tf", punkte: 1,
     frage: "Wer die Prämie einfach nicht mehr bezahlt, hat damit die Versicherung gekündigt.", richtig: false,
-    erklaerung: "Nicht zahlen ≠ Kündigung. Kündigen muss man schriftlich, 1 Monat vor Ablauf des Versicherungsjahres." },
+    erklaerung: "Nicht zahlen ≠ Kündigung. Im Unterrichtsbeispiel kündigt man schriftlich einen Monat vor Ablauf des Versicherungsjahres. Die Frist kann je nach Vertrag abweichen." },
   { id: "q-v6", thema: "versicherung", typ: "tf", punkte: 1,
     frage: "Hat man einen Unfall, aber die Prämie noch nicht bezahlt, besteht kein Versicherungsschutz.", richtig: true,
     erklaerung: "Ohne Prämie kein Versicherungsschutz (rechtliches Kriterium ①)." },
@@ -208,7 +208,7 @@ export const fragen = [
     optionen: ["Mitteilungspflicht – max. 100 % werden ersetzt", "Anzeigepflicht – man bekommt 200 %", "keine – man bekommt von beiden das Volle", "Kündigungspflicht bei einer der beiden"], richtig: 0 },
   { id: "q-v8", thema: "versicherung", typ: "gap", punkte: 2,
     frage: "Ergänze zur Kündigung:",
-    text: "Eine Versicherung kündigt man {0}, und zwar {1} Monat vor Ablauf des Versicherungsjahres.",
+    text: "Im Beispiel aus der Mitschrift kündigt man die Versicherung {0}, und zwar {1} Monat vor Ablauf des Versicherungsjahres.",
     luecken: [["schriftlich"], ["1", "einen", "ein"]] },
   { id: "q-v9", thema: "versicherung", typ: "short", punkte: 1,
     frage: "Wie heißt es, wenn Schäden unter einem bestimmten Betrag selbst gezahlt werden müssen?",
@@ -304,7 +304,7 @@ export const fragen = [
     kriterien: ["a) Betriebsmittelkredit", "b) Investitionskredit", "c) Factoring", "d) Zahlungsgarantie"] },
   { id: "q-fb3", thema: "privat", typ: "open", punkte: 4,
     frage: "Fallbeispiel: Max (18) hat seinen ersten Job. Welches Bankprodukt passt jeweils? Begründe kurz. a) Seine Handyrechnung ist jedes Monat anders hoch und soll automatisch bezahlt werden. b) Jedes Monat sollen automatisch 50 € auf sein Sparkonto gehen. c) Er will mehrere Jahre für eine eigene Wohnung sparen und dabei eine staatliche Prämie bekommen. d) Er möchte ein Auto fahren, ohne es zu kaufen.",
-    musterloesung: "a) Einziehungsauftrag – die Firma bucht den (wechselnden) Rechnungsbetrag ab (SEPA-Lastschrift). b) Dauerauftrag – regelmäßig ein fixer, selbst bestimmter Betrag. c) Bausparen – mind. 6 Jahre, Zinsen und staatliche Prämie. d) Leasing – Nutzung gegen monatliche Gebühr, man ist kein Eigentümer (Vollkasko ist Pflicht).",
+    musterloesung: "a) Einziehungsauftrag – die Firma bucht den (wechselnden) Rechnungsbetrag ab (SEPA-Lastschrift). b) Dauerauftrag – regelmäßig ein fixer, selbst bestimmter Betrag. c) Bausparen – mind. 6 Jahre, Zinsen und staatliche Prämie. d) Leasing – Nutzung gegen monatliche Gebühr, man ist kein Eigentümer (Vollkasko kann vertraglich vorgeschrieben sein).",
     kriterien: ["a) Einziehungsauftrag", "b) Dauerauftrag", "c) Bausparen", "d) Leasing"] },
   { id: "q-fb4", thema: "versicherung", typ: "open", punkte: 5,
     frage: "Fallbeispiel: Herr Berger hat sein Handy bei zwei Versicherungen versichert. Sein Fahrrad ist 1.000 € wert, er hat es aber auf 2.000 € versichert. a) Zu welcher Gruppe der Individualversicherungen gehören Handy- und Fahrradversicherung? b) Welche Pflicht hat er wegen der zwei Handyversicherungen und wie viel wird höchstens ersetzt? c) Wie nennt man die Situation beim Fahrrad und was bedeutet sie? d) Das Handy wird gestohlen. Welche zwei Pflichten hat er jetzt?",
@@ -312,19 +312,77 @@ export const fragen = [
     kriterien: ["a) Sachversicherung", "b) Mitteilungspflicht, max. 100 %", "c) Überversicherung: höhere Prämie, Ersatz höchstens Wert", "d) Anzeigepflicht", "d) Auskunfts- & Mitwirkungspflicht"] },
 ];
 
+import { faelle } from "./kontrolle.js";
+fragen.push(...faelle);
+
 export const frageById = Object.fromEntries(fragen.map((f) => [f.id, f]));
 
 // Probe-SA: zwei feste Gruppen auf gleichem Niveau, alle 8 Themen, je eine Rechenaufgabe.
 // Rechenaufgaben kommen aus rechnen.js (feste Startwerte → für alle gleich).
 export const probeSA = {
-  A: {
-    // Rechnen ca. 15 % (Scoring, Unterversicherung, Kreditrate, AfA) – der Rest Theorie und Fallbeispiele
-    fragen: ["q-b1", "q-b7", "q-p3", "q-p4", "q-f3", "q-f6", "q-fb2", "q-k1", "q-k2", "q-k6", "q-m1", "q-m4", "q-r1", "q-r3", "q-v1", "q-v3", "q-v5", "q-v14", "q-fb1", "q-i1", "q-i6", "q-i12", "q-i17"],
-    rechnen: [{ typ: "scoring", stufe: "mittel", seed: 103 }]
+  "A": {
+    "fragen": [
+      "q-b7",
+      "q-lotto",
+      "q-sepa",
+      "q-p3",
+      "q-f6",
+      "q-fb2",
+      "q-vertrag",
+      "q-k6",
+      "q-m4",
+      "q-r3",
+      "q-v3",
+      "q-v14",
+      "q-fb1",
+      "q-i1",
+      "q-betrieb"
+    ],
+    "rechnen": [
+      {
+        "typ": "scoring",
+        "stufe": "mittel",
+        "seed": 103
+      },
+      {
+        "typ": "planung",
+        "stufe": "mittel",
+        "seed": 104
+      }
+    ]
   },
-  B: {
-    // Rechnen ca. 12 % (Scoring, Finanzierungsbedarf, gewichtete Summe) – der Rest Theorie und Fallbeispiele
-    fragen: ["q-b2", "q-b4", "q-b5", "q-b9", "q-p1", "q-p2", "q-p9", "q-p11", "q-fb3", "q-f1", "q-f4", "q-f9", "q-k3", "q-k5", "q-k8", "q-k9", "q-m2", "q-r2", "q-r5", "q-v2", "q-v13", "q-fb4", "q-i2", "q-i5", "q-i13", "q-i15", "q-i16"],
-    rechnen: [{ typ: "scoring", stufe: "mittel", seed: 204 }]
+  "B": {
+    "fragen": [
+      "q-b2",
+      "q-b9",
+      "q-anlage",
+      "q-konto",
+      "q-fb3",
+      "q-f8",
+      "q-f9",
+      "q-k5",
+      "q-k8",
+      "q-k9",
+      "q-m2",
+      "q-risiken",
+      "q-v2",
+      "q-gast",
+      "q-fb4",
+      "q-i2",
+      "q-i13",
+      "q-i17"
+    ],
+    "rechnen": [
+      {
+        "typ": "scoring",
+        "stufe": "mittel",
+        "seed": 204
+      },
+      {
+        "typ": "planung",
+        "stufe": "mittel",
+        "seed": 205
+      }
+    ]
   }
 };

@@ -214,7 +214,29 @@ ${stufe === "leicht" ? "" : `<li>Ausgaben gesamt: ${ausgabenListe.map(([, b]) =>
   };
 }
 
+export function planung(seed, stufe = "mittel") {
+  const z = zufall(seed);
+  const [gut, preis, jahre] = z.pick([["Computer",900,4],["Software",500,5],["Beleuchtung",2400,8],
+    ["Registrierkassa",1200,8],["Nähmaschine",500,8],["Einrichtung",9500,10],["Klimagerät",800,5]]);
+  const schwer = stufe === "schwer";
+  const inflation = schwer ? z.pick([2,4,5]) : 3;
+  const wert = schwer ? preis + 100*z.int(1,8) : preis;
+  const start = z.int(2027,2030);
+  const hj = z.int(1,2);
+  const ersatz = wert * (1+inflation/100)**jahre;
+  const felder = [{key:"wert",label:"Wiederbeschaffungswert",einheit:"€",richtig: Number(ersatz.toFixed(2)),toleranz:0.004}];
+  if (stufe !== "leicht") felder.push({key:"jahr",label:"Jahr des Ersatzkaufs",richtig:start+jahre,toleranz:0});
+  if (schwer) felder.push({key:"afa",label:"Lineare Abschreibung pro vollem Jahr",einheit:"€",richtig:wert/jahre,toleranz:0.004});
+  return {titel:"Investitionsplan · "+gut, thema:"investition", quelle:"Eigene Übung nach Arbeitsblatt 8 und Buch S. 88",
+    angabe:`<p>${gut} · Kauf im ${hj}. Halbjahr ${start} für <b>${eur(wert)}</b>. Nutzungsdauer ${jahre} Jahre, Inflation ${inflation} % jährlich. Plane den Ersatz nach der Nutzungsdauer im gleichen Halbjahr. Runde erst das Ergebnis auf Cent.</p>${schwer ? "<p>Rechne ohne Restwert.</p>" : ""}`,
+    felder, loesung:`<p>Jedes Jahr steigt der Preis um ${inflation} %. Der Faktor ${fmt(1+inflation/100,2)} wirkt daher ${jahre}-mal.</p>
+    <p>Wiederbeschaffungswert = Anschaffungswert × (1 + Inflation / 100)ⁿ<br>${eur(wert)} × ${fmt(1+inflation/100,2)}<sup>${jahre}</sup> = <b>${eur(ersatz,2)}</b></p>
+    <p>Ersatz im ${hj}. Halbjahr ${start} + ${jahre} Jahre → ${hj}. Halbjahr ${start+jahre}.</p>
+    ${schwer ? `<p>Jahresabschreibung = ursprünglicher Anschaffungswert ÷ Nutzungsdauer = ${eur(wert)} ÷ ${jahre} = ${eur(wert/jahre,2)}. Die Inflation betrifft den späteren Kauf.</p>` : ""}`};
+}
+
 export const rechenTypen = [
+  { id: "planung", titel: "Investitionsplan", beschreibung: "Eine Zeile mit Inflation und Wiederbeschaffung", thema: "investition", gen: planung },
   { id: "investition", titel: "Investitionsrechnung", beschreibung: "AfA, Ø Kapital, Zinsen, Kosten, Gewinn, Rentabilität, Amortisation", thema: "investition", gen: investition },
   { id: "scoring", titel: "Scoring-Methode", beschreibung: "Gewichtete Noten berechnen und die beste Alternative finden", thema: "investition", gen: scoring },
   { id: "unterversicherung", titel: "Unterversicherung", beschreibung: "Entschädigung berechnen; schwer: Unter-, Voll- oder Überversicherung", thema: "versicherung", gen: unterversicherung },

@@ -25,10 +25,11 @@ ${inhalt}</article>`;
 function uebersicht(main) {
   main.innerHTML = `<header class="kopf"><div><span class="ueberzeile">Lernstoff</span><h1>Alle Themen</h1>
 <p>Der komplette Stoff aus dem Unterricht. Jede Stelle ist gekennzeichnet, ob sie aus der Mitschrift, aus dem Buch oder eine zusätzliche einfache Erklärung ist.</p></div></header>
+<div class="karte zeile zwischen" style="margin-bottom:1rem"><div><h2>Kontrollfragen zur SA</h2>Erklären, begründen und auf Fälle anwenden</div><a class="btn" href="#/lernen/kontrolle">Alle Fragen ansehen</a></div>
 <div class="karte" style="margin-bottom:1rem">${legende}</div>
 <div class="raster raster-2">${themen.map((t) => {
     const p = themaFortschritt(t.id);
-    return `<a class="karte themen-karte f-${t.farbe}" href="#/lernen/${t.id}"><div class="zeile"><span class="themen-nr">${t.nr}</span><div><h3>${t.titel}</h3><small>Unterricht: ${t.datum}</small></div></div>
+    return `<a class="karte themen-karte f-${t.farbe}" href="#/lernen/${t.id}"><div class="zeile"><span class="themen-nr">${t.nr}</span><div><h3>${t.titel}</h3>${t.datum ? `<small>Unterricht: ${t.datum}</small>` : ""}</div></div>
 <p>${t.kurz}</p><div class="zeile zwischen"><small>${t.bloecke.length} Abschnitte</small>${p.gelesen ? `<span class="status-pill fertig">${icon("check", 14)} gelesen</span>` : ""}</div>${balken(p.gesamt)}</a>`;
   }).join("")}</div>`;
 }
@@ -39,13 +40,14 @@ function themaSeite(main, t) {
   const p = themaFortschritt(t.id);
   main.innerHTML = `<header class="kopf f-${t.farbe}"><div><a href="#/lernen" class="klein zurueck-link">← Alle Themen</a>
 <div class="zeile" style="margin-top:.5rem"><span class="themen-nr">${t.nr}</span><h1 style="margin:0">${t.titel}</h1></div>
-<p style="margin-top:.5rem">${t.kurz} <small>(Unterricht: ${t.datum})</small></p></div>
+<p style="margin-top:.5rem">${t.kurz}${t.datum ? ` <small>(Unterricht: ${t.datum})</small>` : ""}</p></div>
 <div class="zeile">${kiKnopf("Frag die KI", 'id="ki-thema"')}<a class="btn sekundaer" href="#/karten/${t.id}">${icon("karten", 18)} Karten</a><a class="btn sekundaer" href="#/quiz/${t.id}">${icon("quiz", 18)} Quiz</a></div></header>
 <div class="lern-layout"><div class="stapel">
 <div class="karte">${legende}</div>
 ${t.bloecke.map(blockHTML).join("")}
-<div class="karte zeile zwischen"><div><b>Fertig gelesen?</b><br><small>Danach prüfst du dich am besten mit Karteikarten und Quiz.</small></div>
-<button class="btn ${p.gelesen ? "sekundaer" : ""}" id="gelesen" type="button" ${p.gelesen ? "disabled" : ""}>${icon("check", 18)} ${p.gelesen ? "Als gelesen markiert" : "Als gelesen markieren"}</button></div>
+<div class="karte zeile zwischen"><div><b>Fertig gelesen?</b><br><small>Kannst du die Antworten ohne Nachlesen erklären?</small></div>
+<button class="btn ${p.gelesen ? "sekundaer" : ""}" id="gelesen" type="button" ${p.gelesen ? "disabled" : ""}>${icon("check", 18)} ${p.gelesen ? "Als gelesen markiert" : "Als gelesen markieren"}</button>
+<div class="zeile"><a class="btn" href="#/quiz/${t.id}">Quiz zu diesem Thema</a><a class="btn sekundaer" href="#/karten/${t.id}">Karten üben</a></div></div>
 <nav class="themen-nav" aria-label="Themen blättern">
 ${vor ? `<a class="btn geist" href="#/lernen/${vor.id}">${icon("pfeilL", 18)} ${vor.titel}</a>` : "<span></span>"}
 ${nach ? `<a class="btn geist" href="#/lernen/${nach.id}">${nach.titel} ${icon("pfeilR", 18)}</a>` : ""}
@@ -73,6 +75,16 @@ ${nach ? `<a class="btn geist" href="#/lernen/${nach.id}">${nach.titel} ${icon("
 }
 
 export function render(main, [id]) {
+  if (id === "kontrolle") {
+    main.innerHTML = `<a class="zurueck-link" href="#/lernen">← Alle Themen</a>
+      <header class="kopf"><div><h1>Kontrollfragen zur SA</h1>
+      <p>Die Lernziele eurer Lehrkraft als Fragen formuliert. Antworte zuerst selbst und öffne dann den Lösungsvorschlag. Die tatsächliche SA kann andere Fälle enthalten.</p>
+      <div class="zeile"><a class="btn" href="#/quiz/faelle">8 SA-Aufgaben üben</a>
+      <a class="btn sekundaer" href="#/rechnen/planung">Investitionsplan üben</a></div>
+      <p class="klein">Lottogewinn und SEPA stammen vom Kontrollblatt. Die sechs weiteren Fälle sind eigene Übungen. Alle Musterlösungen sind Lernhilfen.</p></div></header>
+      ${themen.map(t => `<section class="karte sa-gruppe"><h2><a href="#/lernen/${t.id}">${t.titel} →</a></h2>${t.bloecke.at(-1).html}</section>`).join("")}`;
+    return;
+  }
   const t = id && themaById[id];
   if (t) themaSeite(main, t); else uebersicht(main);
 }
