@@ -3,6 +3,7 @@
 // "b" = Ergänzung aus dem Schulbuch „Wirtschaft gestalten IV“ (Seitenangabe = gedruckte Buchseite).
 // Typen: text, liste, begriffe, merksatz, fehler, sa (wichtig für die SA), beispiel, korrektur, hinweis
 
+import { zettel } from "./zettel.js";
 export const themen = [
   {
     id: "banken",
@@ -18,7 +19,7 @@ export const themen = [
 <ul>
 <li>ca. <strong>75.000 Mitarbeiter</strong> der Banken in Österreich (Tendenz sinkend)</li>
 <li>Welt ohne Banken: Man müsste sein Geld selbst aufbewahren (Geldtresor). Ein Gaskassier müsste etwa die Gasrechnung persönlich in bar einheben.</li>
-<li>Umbruch: Online-Banking, KI-Berater, digitaler Euro</li>
+<li>Weniger Filialen, mehr Selbstbedienung und Onlineberatung, mehr Gratisangebote für Jugendliche, weniger Bargeld und mehr Automatisierung. Weitere Themen sind KI-Beratung und der digitale Euro.</li>
 </ul>`
       },
       {
@@ -403,14 +404,14 @@ export const themen = [
     bloecke: [
       {
         typ: "merksatz", quelle: "u", titel: "Formel aus dem Unterricht",
-        html: `<p class="formel">Gefahr + Eintrittswahrscheinlichkeit = Risiko</p><p>Das Pluszeichen ist eine Merkhilfe. Frage dich beim Einstufen, wie wahrscheinlich der Schaden ist und wie groß er wäre. Ein kurzer Schauer und ein Unwetter haben bei einer Wanderung unterschiedliche Folgen. Den Regen selbst kannst du nicht beeinflussen, deine Planung schon.</p><p><strong>Eine Firma liefert auf Rechnung.</strong> Sie kann das Ausfallrisiko vermeiden, indem sie nur gegen Vorkasse liefert. Eine Anzahlung vermindert den offenen Betrag. Eine Zahlungsgarantie sichert ihn gegen Provision ab. Bei einem kleinen Restbetrag kann die Firma das Risiko auch selbst tragen.</p>`
+        html: `<p class="formel">Gefahr × Eintrittswahrscheinlichkeit = Risiko</p><p>Merksatz aus der Lernstunde. Die Gefahr ist eine mögliche Schadensquelle. Für eine Rechnung setzt du das Schadensausmaß ein. Bei 10 % Wahrscheinlichkeit und 2.000 € Schaden beträgt der erwartete Schaden 0,10 × 2.000 € = 200 €. Frage dich beim Einstufen, wie wahrscheinlich der Schaden ist und wie groß er wäre. Ein kurzer Schauer und ein Unwetter haben bei einer Wanderung unterschiedliche Folgen. Den Regen selbst kannst du nicht beeinflussen, deine Planung schon.</p><p><strong>Eine Firma liefert auf Rechnung.</strong> Sie kann das Ausfallrisiko vermeiden, indem sie nur gegen Vorkasse liefert. Eine Anzahlung vermindert den offenen Betrag. Eine Zahlungsgarantie sichert ihn gegen Provision ab. Bei einem kleinen Restbetrag kann die Firma das Risiko auch selbst tragen.</p>`
       },
       {
         typ: "text", quelle: "e", titel: "Was heißt das?",
         html: `<p>Eine Gefahr allein ist noch kein großes Risiko. Erst wenn man auch bedenkt, <strong>wie wahrscheinlich</strong> sie eintritt, kann man das Risiko einschätzen. Beispiel: Ein Blitzschlag ist gefährlich, aber sehr unwahrscheinlich.</p>`
       },
       {
-        typ: "text", quelle: "u", titel: "Beachten oder managen",
+        typ: "text", quelle: "u", titel: "Risikopyramide · beachten oder managen",
         html: `<div class="zwei-spalten"><div><strong>beachten</strong><br>nicht beeinflussbar</div><div><strong>managen</strong><br>mit Strategien</div></div>`
       },
       {
@@ -419,7 +420,7 @@ export const themen = [
 <li><strong>Risiko identifizieren</strong> (z. B. Regen)</li>
 <li><strong>Risiko einstufen</strong> (wie stark?)</li>
 <li><strong>Risiko managen</strong>:
-<ul><li><strong>Vermeiden</strong></li><li><strong>Vermindern</strong></li><li><strong>Absichern</strong> (z. B. Garantie/Versicherung – kostet Geld)</li><li><strong>Ertragen</strong></li></ul></li>
+<ul><li><strong>Vermeiden</strong></li><li><strong>Vermindern</strong></li><li><strong>Versichern</strong> bzw. absichern (z. B. Garantie/Versicherung – kostet Geld)</li><li><strong>Ertragen</strong></li></ul></li>
 </ol>`
       },
       {
@@ -515,7 +516,7 @@ export const themen = [
 <li>Im Buchbeispiel muss die Kündigung schriftlich (Einschreiben) spätestens einen Monat vor Ablauf des Versicherungsjahres beim Versicherungsunternehmen einlangen. Die tatsächliche Frist hängt von Vertrag und Versicherungsart ab.</li></ul>`
       },
       {
-        typ: "text", quelle: "u", titel: "Gastvortrag (23.11.): Versicherungsexperte der Wiener Städtischen",
+        typ: "text", quelle: "u", titel: "Gastvortrag (23.11.) · M. Lenhart, Versicherungsexperte der Wiener Städtischen",
         html: `<p>Ein Versicherungsexperte der Wiener Städtischen hat über seinen Werdegang (vom Außendienst bis zur IT-Vertriebskoordination) und über die Versicherungsbranche gesprochen. Sein Motto: <strong>„Echt sein, zahlt sich aus!“</strong></p>
 <p><strong>Kernaussagen:</strong></p>
 <ul>
@@ -700,6 +701,9 @@ themen.find(t => t.id === "investition").bloecke.push({
   html:"<p>Du besitzt ein Schloss, aber morgen ist eine Rechnung fällig. Bis jemand das Schloss kauft, können Monate vergehen. <strong>Liquidität</strong> bedeutet, dass du fällige Zahlungen rechtzeitig leisten kannst. Deshalb prüfst du im Finanzplan, wann Geld eingeht und wann du es brauchst.</p>"
 });
 for (const t of themen) {
+  const aufgaben = zettel.map(([id,frage,antwort],i) => id === t.id ?
+    `<details class="sa-frage uebungsfrage"><summary>${i<17 ? i+1+"." : "Lernstunde ·"} ${frage}</summary><p>${antwort}</p></details>` : "").join("");
+  if (aufgaben) t.bloecke.push({typ:"text",quelle:"e",titel:"Übungszettel und Lernstunde",html:aufgaben});
   const fragen = kontrolle.filter(([id]) => id === t.id);
   t.bloecke.push({typ:"text", quelle:"e", titel:"Kontrollfragen zur SA",
     html: fragen.map(eintrag => { const [,frage,antwort,quelle] = eintrag; return (

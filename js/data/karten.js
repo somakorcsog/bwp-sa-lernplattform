@@ -3,7 +3,7 @@
 const roh = [
   // 1 Banken & Geschäftsmodell
   ["b1", "banken", "Warum nennt man Banken den „Schmierstoff“ der Volkswirtschaft?", "Sie sind extrem wichtig für die Volkswirtschaft: Sie bringen Geld von Sparern zu Kreditnehmern und halten so die Wirtschaft in Gang.", "u"],
-  ["b2", "banken", "Nenne 3 Beispiele für den Umbruch im Bankwesen.", "Online-Banking, KI-Berater, digitaler Euro.", "u"],
+  ["b2", "banken", "Nenne 3 Beispiele für den Umbruch im Bankwesen.", "Weniger Filialen, mehr Selbstbedienung und Onlineberatung, Automatisierung, mehr Gratisangebote für Jugendliche und weniger Bargeld.", "u"],
   ["b3", "banken", "Wie viele Mitarbeiter haben die Banken in Österreich ungefähr – und wie ist die Tendenz?", "ca. 75.000 Mitarbeiter, Tendenz sinkend.", "u"],
   ["b4", "banken", "Nenne die 4 Bereiche des Geschäftsmodells einer Bank.", "① Aktivgeschäft (Kreditgeschäft) ② Passivgeschäft (Geldanlagegeschäft) ③ Zahlungsverkehr ④ sonstige Dienstleistungen.", "u"],
   ["b5", "banken", "Was ist das Aktivgeschäft einer Bank?", "Das Kreditgeschäft: Die Bank vergibt Kredite → Forderung auf der Aktivseite.", "u"],
@@ -91,10 +91,10 @@ const roh = [
   ["m5", "macht", "Welcher Fall wurde im Unterricht zur Hypo Vorarlberg besprochen?", "Kredite im Umfeld von René Benko. Das Beispiel zeigt, wie stark der Ausfall großer Kreditnehmer eine Bank belasten kann.", "u"],
 
   // 6 Risiko
-  ["r1", "risiko", "Wie entsteht laut Unterricht ein Risiko?", "Gefahr + Eintrittswahrscheinlichkeit = Risiko.", "u"],
+  ["r1", "risiko", "Wie entsteht laut Unterricht ein Risiko?", "Gefahr × Eintrittswahrscheinlichkeit = Risiko.", "u"],
   ["r2", "risiko", "Was ist der Unterschied zwischen „beachten“ und „managen“ bei Risiken?", "Beachten: Risiko ist nicht beeinflussbar. Managen: Man begegnet dem Risiko mit Strategien.", "u"],
   ["r3", "risiko", "Nenne die 3 Schritte des Risikomanagements.", "① Risiko identifizieren ② Risiko einstufen (wie stark?) ③ Risiko managen.", "u"],
-  ["r4", "risiko", "Nenne die 4 Strategien, ein Risiko zu managen.", "Vermeiden, vermindern, absichern, ertragen (Buch: selbst tragen).", "u"],
+  ["r4", "risiko", "Nenne die 4 Strategien, ein Risiko zu managen.", "Vermeiden, vermindern, versichern (absichern), ertragen (Buch: selbst tragen).", "u"],
   ["r5", "risiko", "Was bedeutet „Risiko vermeiden“? (Beispiel)", "Ganz oder teilweise auf das Ziel verzichten – z. B. Motorrad im Winter stehen lassen (Buch S. 52).", "b"],
   ["r6", "risiko", "Was bedeutet „Risiko vermindern“? (Beispiel)", "Gefahrenverhütung bzw. Schadensbegrenzung – z. B. vorsichtige Fahrweise, gute Schutzkleidung (Buch S. 52).", "b"],
   ["r7", "risiko", "Was bedeutet „Risiko absichern“?", "Eine Versicherung/Garantie abschließen – kostet Geld, begrenzt aber die finanziellen Folgen.", "u"],
@@ -120,7 +120,7 @@ const roh = [
   ["v16", "versicherung", "Was umfasst die Anzeigepflicht?", "Änderungen des Risikos melden und jeden Schadensfall sofort & einzeln anzeigen.", "u"],
   ["v17", "versicherung", "Was ist die Mitteilungspflicht?", "Wer 2 Versicherungen für dasselbe Risiko hat, muss das bekanntgeben – ersetzt werden höchstens 100 %.", "u"],
   ["v18", "versicherung", "Wie kündigt man im Versicherungsbeispiel aus dem Unterricht?", "Schriftlich (als Beweis), 1 Monat vor Ablauf des Versicherungsjahres. Bei anderen Verträgen Frist und Form prüfen. Nicht zahlen ist keine Kündigung!", "u"],
-  ["v19", "versicherung", "Wer war beim Gastvortrag am 23.11. – und was war sein Motto?", "Ein Versicherungsexperte der Wiener Städtischen. Motto: „Echt sein, zahlt sich aus!“", "u"],
+  ["v19", "versicherung", "Wer war beim Gastvortrag am 23.11. – und was war sein Motto?", "M. Lenhart, Versicherungsexperte der Wiener Städtischen. Motto: „Echt sein, zahlt sich aus!“", "u"],
   ["v20", "versicherung", "Welche Versicherung empfahl der Gastvortragende jungen Leuten?", "Eine Haushaltsversicherung – mit Haftpflicht ist sie günstig.", "u"],
   ["v21", "versicherung", "Was ist laut Gastvortrag bei Versicherungen besonders wichtig?", "Vertrauen – eine gute Versicherung ist eine, der man vertraut.", "u"],
   ["v22", "versicherung", "Was ist der Grundgedanke einer Versicherung?", "Die Folgen eines Risikos werden auf die Schultern vieler verteilt (Risikogemeinschaft) (Buch S. 56).", "b"],

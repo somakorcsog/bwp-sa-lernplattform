@@ -47,6 +47,7 @@ export function render(main) {
     </div>
     <div class="zeile">
       <a class="btn gross" href="${schritte[0].link}">${icon("pfeilR", 18)} ${neu ? "Mit Banken starten" : schritte[0].knopf}</a>
+      <a class="btn sekundaer" href="#/lernen/zettel">Übungszettel zur SA</a>
       ${neu || schritte[0].link === "#/pruefung" ? '<a class="btn sekundaer gross" href="#/lernen/kontrolle">23 Kontrollfragen</a>' : '<a class="btn sekundaer gross" href="#/pruefung">Probe-SA</a>'}
     </div>
   </div>

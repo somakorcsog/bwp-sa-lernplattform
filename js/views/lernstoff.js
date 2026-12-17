@@ -1,4 +1,5 @@
 // Lernstoff: Themenübersicht und Themenseiten mit gekennzeichneten Quellen
+import { zettel } from "../data/zettel.js";
 import { themen, themaById } from "../data/themen.js";
 import { alsGelesen, themaFortschritt } from "../store.js";
 import { icon, quelleBadge, balken, esc, toast } from "../ui.js";
@@ -44,7 +45,7 @@ ${inhalt}</article>`;
 function uebersicht(main) {
   main.innerHTML = `<header class="kopf"><div><span class="ueberzeile">Lernstoff</span><h1>Alle Themen</h1>
 <p>Der komplette Stoff aus dem Unterricht. Jede Stelle ist gekennzeichnet, ob sie aus der Mitschrift, aus dem Buch oder eine zusätzliche einfache Erklärung ist.</p></div></header>
-<div class="karte zeile zwischen" style="margin-bottom:1rem"><div><h2>Kontrollfragen zur SA</h2>Erklären, begründen und auf Fälle anwenden</div><a class="btn" href="#/lernen/kontrolle">Alle Fragen ansehen</a></div>
+<div class="karte zeile zwischen" style="margin-bottom:1rem"><div><h2>Kontrollfragen zur SA</h2><a href="#/lernen/zettel">Übungszettel und Lernstunde →</a><br>Erklären, begründen und auf Fälle anwenden</div><a class="btn" href="#/lernen/kontrolle">Alle Fragen ansehen</a></div>
 <div class="karte" style="margin-bottom:1rem">${legende}</div>
 <div class="raster raster-2">${themen.map((t) => {
     const p = themaFortschritt(t.id);
@@ -95,6 +96,16 @@ ${nach ? `<a class="btn geist" href="#/lernen/${nach.id}">${nach.titel} ${icon("
 }
 
 export function render(main, [id]) {
+  if (id === "zettel") {
+    main.innerHTML = `<a class="zurueck-link" href="#/lernen">← Alle Themen</a>
+      <header class="kopf"><div><h1>Übungszettel zur SA</h1>
+      <p>17 Fragen in der Reihenfolge des Blatts, sinngemäß formuliert. Antworte zuerst selbst und vergleiche dann mit der Musterlösung.</p></div></header>
+      ${[[0,8,"Banken und Kredite"],[8,11,"Risiko und Versicherungen"],[11,17,"Investition"],[17,19,"Zwei Fälle aus der Lernstunde"]].map(([von,bis,titel]) =>
+        `<section class="karte sa-gruppe"><h2>${titel}</h2>${zettel.slice(von,bis).map(([thema,frage,antwort],i) =>
+          `<details class="sa-frage"><summary>${von<17 ? (von+i+1)+". " : ""}${frage}</summary><p>${antwort}</p><a href="#/lernen/${thema}">Thema nachlesen →</a></details>`).join("")}</section>`).join("")}
+      <a class="btn" href="#/rechnen/planung">Eine Zeile selbst rechnen</a>`;
+    return;
+  }
   if (id === "kontrolle") {
     main.innerHTML = `<a class="zurueck-link" href="#/lernen">← Alle Themen</a>
       <header class="kopf"><div><h1>Kontrollfragen zur SA</h1>

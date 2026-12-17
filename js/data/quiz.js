@@ -37,7 +37,7 @@ export const fragen = [
     loesung: "ethisch/soziale Kriterien (Black-List)" },
   { id: "q-b9", thema: "banken", typ: "open", punkte: 3,
     frage: "Erkläre, warum Banken für eine Volkswirtschaft wichtig sind und warum sie sich im Umbruch befinden.",
-    musterloesung: "Banken sind extrem wichtig für die Volkswirtschaft („Schmierstoff“): Sie bringen Geld von Sparern zu Kreditnehmern. Ohne Banken müsste jeder sein Geld selbst aufbewahren (Tresor). Gleichzeitig sind sie im Umbruch wie kaum eine andere Branche: Online-Banking, KI-Berater, digitaler Euro; die Zahl der Mitarbeiter (ca. 75.000 in Ö) sinkt.",
+    musterloesung: "Banken sind extrem wichtig für die Volkswirtschaft („Schmierstoff“): Sie bringen Geld von Sparern zu Kreditnehmern. Ohne Banken müsste jeder sein Geld selbst aufbewahren (Tresor). Gleichzeitig sind sie im Umbruch wie kaum eine andere Branche: weniger Filialen, mehr Selbstbedienung, Onlineberatung, Gratisangebote für Jugendliche, Automatisierung und weniger Bargeld; die Zahl der Mitarbeiter (ca. 75.000 in Ö) sinkt.",
     kriterien: ["Schmierstoff / Geld von Sparern zu Kreditnehmern", "mind. 2 Beispiele für den Umbruch", "sinkende Mitarbeiterzahl"] },
 
   // ---------- 2 Privatkunden ----------
@@ -167,14 +167,14 @@ export const fragen = [
   // ---------- 6 Risiko ----------
   { id: "q-r1", thema: "risiko", typ: "gap", punkte: 2,
     frage: "Ergänze die Formel aus dem Unterricht:",
-    text: "{0} + {1} = Risiko",
+    text: "{0} × {1} = Risiko",
     luecken: [["gefahr"], ["eintrittswahrscheinlichkeit", "wahrscheinlichkeit"]] },
   { id: "q-r2", thema: "risiko", typ: "order", punkte: 2,
     frage: "Bringe die Schritte des Risikomanagements in die richtige Reihenfolge.",
     elemente: ["Risiko identifizieren", "Risiko einstufen", "Risiko managen"] },
   { id: "q-r3", thema: "risiko", typ: "match", punkte: 4,
     frage: "Ordne die Maßnahme der passenden Strategie zu.",
-    paare: [["Motorrad im Winter stehen lassen", "vermeiden"], ["Vorsichtig fahren und Schutzkleidung tragen", "vermindern"], ["Unfallversicherung abschließen", "absichern"], ["Kleines Restrisiko bewusst in Kauf nehmen", "ertragen"]],
+    paare: [["Motorrad im Winter stehen lassen", "vermeiden"], ["Vorsichtig fahren und Schutzkleidung tragen", "vermindern"], ["Unfallversicherung abschließen", "versichern"], ["Kleines Restrisiko bewusst in Kauf nehmen", "ertragen"]],
     erklaerung: "Die Beispiele stammen aus dem Buch (S. 52)." },
   { id: "q-r4", thema: "risiko", typ: "mc", punkte: 1,
     frage: "Welche Strategie kostet laut Unterricht typischerweise Geld?",
@@ -228,7 +228,7 @@ export const fragen = [
     kriterien: ["4 Merkmalspaare richtig gegenübergestellt", "je ein Beispiel"] },
   { id: "q-v14", thema: "versicherung", typ: "open", punkte: 3,
     frage: "Wer kam am 23.11. zum Gastvortrag und was waren seine Kernaussagen? (3 Punkte)",
-    musterloesung: "Ein Versicherungsexperte der Wiener Städtischen. Kernaussagen z. B.: „Echt sein, zahlt sich aus!“; Kulanz gibt es nach Regeln (bei kleineren Schäden); junge Leute sollten eine Haushaltsversicherung (mit Haftpflicht günstig) haben; bei Versicherungen zählt Vertrauen; die Bedeutung der Krankenversicherung steigt.",
+    musterloesung: "M. Lenhart, Versicherungsexperte der Wiener Städtischen. Kernaussagen z. B.: „Echt sein, zahlt sich aus!“; Kulanz gibt es nach Regeln (bei kleineren Schäden); junge Leute sollten eine Haushaltsversicherung (mit Haftpflicht günstig) haben; bei Versicherungen zählt Vertrauen; die Bedeutung der Krankenversicherung steigt.",
     kriterien: ["Wer (Versicherungsexperte der Wiener Städtischen)", "mind. 2 Kernaussagen"] },
 
   // ---------- 8 Investition ----------
